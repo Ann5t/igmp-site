@@ -26,6 +26,25 @@
   let request = 0;
   let visual = 0;
   let pendingSeek = null;
+  let loadingTimer;
+  let pendingArtwork;
+  const buffering = tr("正在载入试听…", "Loading preview…");
+
+  function clearWait() {
+    clearTimeout(loadingTimer);
+    play.removeAttribute("aria-busy");
+    if (byId("message").textContent === buffering) message("");
+  }
+
+  function waitForAudio() {
+    clearTimeout(loadingTimer);
+    loadingTimer = setTimeout(() => {
+      if (!audio.paused && !audio.error && audio.readyState < 3) {
+        play.setAttribute("aria-busy", "true");
+        message(buffering);
+      }
+    }, 650);
+  }
 
   function timer(value) {
     position.value = value;
@@ -41,12 +60,15 @@
   }
 
   function fail() {
+    clearWait();
     updatePlay();
-    message(tr("试听暂时无法加载，请检查网络后重新播放。", "Preview unavailable. Check your connection and try again."));
+    label(play, tr("重新加载试听", "Retry preview"));
+    message(tr("试听加载失败，检查网络后点播放重试。", "Couldn’t load audio. Check your connection and press play to retry."));
   }
 
   function start() {
     const id = ++request;
+    clearWait();
     message("");
     if (audio.error) audio.load();
     audio.play().catch(err => {
@@ -64,15 +86,23 @@
 
   function showArtwork(key) {
     const id = ++visual;
+    if (pendingArtwork) {
+      pendingArtwork.onload = pendingArtwork.onerror = null;
+      pendingArtwork.removeAttribute("src");
+      pendingArtwork.remove();
+    }
     const picture = document.createElement("picture");
     const portrait = document.createElement("source");
     const img = new Image();
+    pendingArtwork = img;
     portrait.media = "(max-aspect-ratio: 6/5)";
     portrait.srcset = source(key + "-tall.webp");
     picture.append(portrait, img);
     img.alt = "";
+    img.fetchPriority = "high";
     img.onload = () => {
       if (id !== visual || picture.isConnected) return;
+      pendingArtwork = null;
       const old = art.lastElementChild;
       art.replaceChildren(old, picture);
       const done = () => old.remove();
@@ -80,7 +110,14 @@
       setTimeout(done, 750);
     };
     img.onerror = () => {
-      if (id === visual) message(tr("背景加载失败，仍可继续试听。", "Artwork unavailable. You can still listen."));
+      if (id !== visual || audio.error) return;
+      pendingArtwork = null;
+      if (!img.src.endsWith("-thumb.webp")) {
+        portrait.remove();
+        img.src = source(key + "-thumb.webp");
+      } else {
+        message(tr("背景加载失败，仍可继续试听。", "Artwork unavailable. You can still listen."));
+      }
     };
     img.src = source(key + ".webp");
   }
@@ -92,6 +129,7 @@
       const resume = listen || !audio.paused;
       const key = row.dataset.scene;
       request++;
+      clearWait();
       pendingSeek = null;
       rows[scene].setAttribute("aria-pressed", "false");
       row.setAttribute("aria-pressed", "true");
@@ -132,8 +170,9 @@
   byId("next").onclick = () => choose((scene + 1) % rows.length);
   play.onclick = togglePlay;
   audio.addEventListener("play", updatePlay);
-  audio.addEventListener("pause", updatePlay);
-  audio.addEventListener("playing", () => { message(""); updatePlay(); });
+  audio.addEventListener("pause", () => { clearWait(); updatePlay(); });
+  audio.addEventListener("waiting", waitForAudio);
+  audio.addEventListener("playing", () => { clearWait(); updatePlay(); });
   audio.addEventListener("error", fail);
   audio.addEventListener("timeupdate", () => {
     if (pendingSeek === null) timer(audio.currentTime);

@@ -46,9 +46,41 @@ class Handler(SimpleHTTPRequestHandler):
             pass
 
 
+def check_recovery(browser, base):
+    """Hold one response, switch scenes, then retry a failed clip in place."""
+    page = browser.new_page()
+    errors = []
+    page.on("pageerror",lambda error: errors.append(str(error)))
+    waiting = []
+    page.route("**/media/night.mp3",lambda route: waiting.append(route))
+    page.goto(base)
+    page.click("#play")
+    page.wait_for_function("audio.currentTime > 0")
+    page.click("#next")
+    page.wait_for_selector('#play[aria-busy="true"]',timeout=5000)
+    assert waiting and page.locator("#message").inner_text()
+    page.click("#next")
+    page.wait_for_function("audio.currentSrc.endsWith('rain.mp3') && audio.currentTime > 0")
+    for route in waiting:
+        route.abort()
+    page.wait_for_function("audio.currentTime > .25")
+    assert not page.locator("#message").inner_text()
+    page.route("**/media/remix.mp3",lambda route: route.abort())
+    page.click("[data-demo=remix]")
+    page.wait_for_function("!!audio.error")
+    page.wait_for_selector("#message:not(:empty)")
+    page.unroute("**/media/remix.mp3")
+    page.click("#play")
+    page.wait_for_function("audio.currentSrc.endsWith('remix.mp3') && audio.currentTime > .05")
+    assert not page.locator("#message").inner_text()
+    assert not errors, errors
+    print("Slow media, cancelled request and failed clip retry OK.",flush=True)
+    page.close()
+
+
 def check(browser, base):
     page = browser.new_page(reduced_motion="reduce", viewport={"width": 1366, "height": 768})
-    page.set_default_timeout(12000)
+    page.set_default_timeout(45000 if base.startswith("https:") else 12000)
     errors = []
     urls = set()
     page.on("request", lambda r: urls.add(r.url))
@@ -123,6 +155,7 @@ def check(browser, base):
     print("All seven clips and landscapes OK. Fullscreen, idle, wake, and guide links OK.",flush=True)
     page.close()
     mobile = browser.new_page(has_touch=True,is_mobile=True,viewport={"width":390,"height":844})
+    mobile.set_default_timeout(45000 if base.startswith("https:") else 12000)
     mobile.on("pageerror",lambda e: errors.append(str(e)))
     mobile.goto(urljoin(base,"en.html"))
     mobile.tap("#open-list")
@@ -153,6 +186,8 @@ if __name__ == "__main__":
     try:
         with sync_playwright() as p:
             browser=p.chromium.launch()
+            if server:
+                check_recovery(browser, f"http://127.0.0.1:{server.server_port}/")
             check(browser, args.url or f"http://127.0.0.1:{server.server_port}/")
             browser.close()
     finally:
