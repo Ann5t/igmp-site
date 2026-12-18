@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#161715">
+<meta name="referrer" content="no-referrer">
+<title>IGMP · Immersive Game Music Player</title>
+<meta name="description" content="IGMP is an ambient music player for work and rest. Listen to original soundscapes and explore the Windows and Android prototype.">
+<link rel="alternate" hreflang="zh-CN" href="https://ann5t.github.io/igmp-site/">
+<link rel="alternate" hreflang="en" href="https://ann5t.github.io/igmp-site/en.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="media/lake.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<meta property="og:title" content="IGMP · Immersive Game Music Player">
+<meta property="og:description" content="IGMP is an ambient music player for work and rest. Listen to original soundscapes and explore the Windows and Android prototype.">
+<meta property="og:image" content="https://ann5t.github.io/igmp-site/media/lake.webp">
+<script src="player.js" defer></script>
+</head>
+<body class="front">
+<a class="skip" href="#guide">Skip to content</a>
+
+    <section class="hero" id="listen" aria-label="Original soundscape previews" data-scene="lake">
+      <div class="art" aria-hidden="true"><picture><source media="(max-aspect-ratio: 6/5)" srcset="media/lake-tall.webp"><img src="media/lake.webp" alt="" fetchpriority="high"></picture></div>
+      <header class="mast">
+        <div class="identity"><a class="brand" href="#listen" aria-label="IGMP"><img src="icon.svg" width="36" height="36" alt="">IGMP</a><span>Immersive Game Music Player</span></div>
+        <nav aria-label="Main"><button type="button" class="scenes js" id="open-list" aria-haspopup="dialog" aria-controls="list"><svg class="icon i-grid" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg>Scenes</button><a href="#guide">Guide</a><a href="#about">About</a><a href="index.html" class="lang" lang="zh-CN" hreflang="zh-CN" aria-label="切换中文">中文</a></nav></header>
+      <div class="hud">
+        <div class="deck">
+          <div class="track" aria-live="polite" aria-atomic="true">
+            <span id="mark"><svg class="icon i-lake" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M5 1h6v2H5zM3 3h10v3h2v3H1V6h2zM0 10h16v2H0zM4 13h8v2H4z"/></svg></span>
+            <div><strong id="song" lang="en">Golden Hour</strong><span id="details">Piano, ripples and distant birds</span></div>
+          </div>
+          <div class="transport js">
+            <button id="prev" type="button" aria-label="Previous scene" title="Previous scene" ><svg class="icon i-back" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2h2v12H2zM12 2h2v12h-2v-2h-2v-2H8V9H6V7h2V6h2V4h2z"/></svg></button>
+            <button id="play" type="button" aria-label="Play preview" title="Play preview" ><svg class="icon i-play" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1h2v1h2v2h3v2h3v1h2v2h-2v1h-3v2H7v2H5v1H3z"/></svg><svg class="icon i-pause" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button>
+            <button id="next" type="button" aria-label="Next scene" title="Next scene" ><svg class="icon i-next" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12 2h2v12h-2zM2 2h2v2h2v2h2v1h2v2H8v1H6v2H4v2H2z"/></svg></button>
+          </div>
+          <div class="options js">
+            <button id="mute" type="button" aria-label="Mute" title="Mute" ><svg class="icon i-sound" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M0 6h3V5h1V4h1V3h1V2h2v12H6v-1H5v-1H4v-1H3v-1H0zM10 5h2v6h-2zM14 3h2v10h-2z"/></svg><svg class="icon i-mute" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M0 6h3V5h1V4h1V3h1V2h2v12H6v-1H5v-1H4v-1H3v-1H0zM10 5h2v2h2V5h2v2h-2v2h2v2h-2V9h-2v2h-2V9h2V7h-2z"/></svg></button>
+            <input id="volume" aria-label="Volume" type="range" min="0" max="100" value="65">
+            <button id="full" type="button" aria-label="Enter fullscreen" title="Enter fullscreen" ><svg class="icon i-expand" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 1h5v2H3v3H1zM10 1h5v5h-2V3h-3zM1 10h2v3h3v2H1zM13 10h2v5h-5v-2h3z"/></svg><svg class="icon i-shrink" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 1h2v5H1V4h3zM10 1h2v3h3v2h-5zM1 10h5v5H4v-3H1zM10 10h5v2h-3v3h-2z"/></svg></button>
+          </div>
+        </div>
+        <div class="scrub js"><time id="time">0:00</time><input id="position" type="range" min="0" max="48" step=".1" value="0" aria-label="Seek"><time id="length">0:48</time></div>
+        <p id="message" role="status"></p>
+        <audio id="audio" preload="none" src="media/lake.mp3" controls loop></audio>
+      </div>
+      <a class="reveal" href="#guide" aria-label="Scroll to the guide"><svg class="icon i-down" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 5h2v2h2v2h2v2h2V9h2V7h2V5h2v2h-2v2h-2v2H9v2H7v-2H5V9H3V7H1z"/></svg></a>
+      <dialog id="list" aria-labelledby="list-name">
+        <div class="list-head"><h2 id="list-name">Soundscapes</h2>
+        <button id="close" type="button" aria-label="Close" title="Close" ><svg class="icon i-close" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2h2v2h2v2h4V4h2V2h2v2h-2v2h-2v4h2v2h2v2h-2v-2h-2v-2H6v2H4v2H2v-2h2v-2h2V6H4V4H2z"/></svg></button></div>
+        <div class="tracks"><button class="row" type="button" data-scene="lake" aria-pressed="true">
+        <img loading="lazy" width="82" height="46" src="media/lake-thumb.webp" alt="">
+        <span><b lang="en">Golden Hour</b><small>Piano, ripples and distant birds</small></span>
+        <span class="duration">0:48</span><svg class="icon i-lake" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M5 1h6v2H5zM3 3h10v3h2v3H1V6h2zM0 10h16v2H0zM4 13h8v2H4z"/></svg></button><button class="row" type="button" data-scene="night" aria-pressed="false">
+        <img loading="lazy" width="82" height="46" src="media/night-thumb.webp" alt="">
+        <span><b lang="en">Nightfall</b><small>Crickets and low piano notes</small></span>
+        <span class="duration">0:48</span><svg class="icon i-night" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M5 1h4v2H7v5h2v2h5v2h-2v2H5v-2H3v-2H1V5h2V3h2z"/></svg></button><button class="row" type="button" data-scene="rain" aria-pressed="false">
+        <img loading="lazy" width="82" height="46" src="media/rain-thumb.webp" alt="">
+        <span><b lang="en">Soft Rain</b><small>Raindrops and a sparse melody</small></span>
+        <span class="duration">0:48</span><svg class="icon i-rain" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M5 1h6v2h2v2h2v4H1V5h2V3h2zM3 10h2v3H3zM7 12h2v4H7zM11 10h2v3h-2z"/></svg></button><button class="row" type="button" data-scene="storm" aria-pressed="false">
+        <img loading="lazy" width="82" height="46" src="media/storm-thumb.webp" alt="">
+        <span><b lang="en">Far Thunder</b><small>Steady rain and distant thunder</small></span>
+        <span class="duration">0:48</span><svg class="icon i-storm" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M6 0h7L9 6h4L4 16l3-7H3z"/></svg></button><button class="row" type="button" data-scene="dawn" aria-pressed="false">
+        <img loading="lazy" width="82" height="46" src="media/dawn-thumb.webp" alt="">
+        <span><b lang="en">First Light</b><small>Birdsong and soft chords</small></span>
+        <span class="duration">0:48</span><svg class="icon i-dawn" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M7 0h2v3H7zM2 3h2v2H2zM12 3h2v2h-2zM5 5h6v2h2v3H3V7h2zM0 11h16v2H0zM5 14h6v2H5z"/></svg></button><button class="row" type="button" data-scene="noon" aria-pressed="false">
+        <img loading="lazy" width="82" height="46" src="media/noon-thumb.webp" alt="">
+        <span><b lang="en">High Noon</b><small>Running water and bright piano</small></span>
+        <span class="duration">0:48</span><svg class="icon i-noon" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M7 0h2v3H7zM7 13h2v3H7zM0 7h3v2H0zM13 7h3v2h-3zM4 5h1V4h6v1h1v6h-1v1H5v-1H4zM2 2h2v2H2zM12 2h2v2h-2zM2 12h2v2H2zM12 12h2v2h-2z"/></svg></button><button class="row" type="button" data-scene="remix" aria-pressed="false">
+        <img loading="lazy" width="82" height="46" src="media/remix-thumb.webp" alt="">
+        <span><b lang="en">Neon Stage</b><small>Lead, chords and drums</small></span>
+        <span class="duration">0:36</span><svg class="icon i-remix" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 5h2v7H1zM5 1h2v14H5zM9 4h2v9H9zM13 7h2v3h-2z"/></svg></button></div>
+        <p>Choose a scene to loop an original audio preview.</p>
+      </dialog>
+    </section>
+    <main id="guide" class="wrap">
+      <section class="chapter lake">
+        <div class="text">
+          <h1>Press play and get back to your day.</h1>
+          <p>You switch away from a game to get some work done. The water keeps moving. A while later, the music comes back. That quiet stretch of time inspired IGMP.</p>
+          <p>Read the first-run notice, choose the Minecraft soundscape and press play. Daylight, weather and nearby wildlife change over time. Between tracks, the rain and the river keep you company.</p>
+          <a href="#listen" class="listen-link" data-demo="rain"><svg class="icon i-rain" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M5 1h6v2h2v2h2v4H1V5h2V3h2zM3 10h2v3H3zM7 12h2v4H7zM11 10h2v3h-2z"/></svg>Listen to Soft Rain</a>
+        </div>
+        <figure><img width="740" height="360" loading="lazy" src="media/player.webp" alt="Landscape player with a track title, volume, pause and settings controls"></figure>
+      </section>
+      <section id="tft" class="chapter stage">
+        <div class="text">
+          <h2>A new mix with every match.</h2>
+          <p>Inspired by Teamfight Tactics Set 10, Remix Rumble, the stage changes its lead, chords and drums as a simulated match unfolds.</p>
+          <ol>
+            <li>Open Settings and select TFT Set 10.</li>
+            <li>Select Switch and play, then Done.</li>
+            <li>Tap the artwork to reveal the controls. Choose Next match in Settings to start a fresh mix.</li>
+          </ol>
+          <a href="#listen" class="listen-link" data-demo="remix"><svg class="icon i-remix" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 5h2v7H1zM5 1h2v14H5zM9 4h2v9H9zM13 7h2v3h-2z"/></svg>Listen to Neon Stage</a>
+        </div>
+        <figure><img width="390" height="844" loading="lazy" alt="Set 10 settings with the Switch and play button" src="media/en-s10.webp"><img width="390" height="844" loading="lazy" alt="Stage playback with all three musical parts" src="media/stage-player.webp"></figure>
+      </section>
+      <section class="about" id="about">
+        <h2>About IGMP</h2>
+        <div>
+        <p>IGMP stands for Immersive Game Music Player. The free Windows and Android prototypes are in testing. No public download is available yet. We plan to release our code under GPL-3.0-only.</p>
+        <p>The seven loops above are original previews. The app schedules music and ambient sounds in real time. Read the first-run notice and only use audio you have the right to play. This site hosts no game recordings.</p>
+        <details><summary>What data does the stage use?</summary>
+        <p>The prototype uses coded timing, lineup and shop events derived from observations of recorded matches. The simulation runs locally without the source videos or player profiles. It does not connect to the game client, use Riot APIs or offer gameplay advice. The demo uses synthesized music and can also play authorized local stems.</p></details>
+        <details><summary>Does the app need an internet connection?</summary>
+        <p>The stage runs offline. On first use, after you accept the resource notice, the prototype may check Minecraft versions and download missing audio before you switch to the stage. Start the desktop version with --offline to avoid those requests.</p></details>
+        </div>
+      </section>
+    </main>
+<footer class="wrap">
+        <div class="links"><strong>IGMP</strong><a href="privacy-en.html">Privacy Policy</a>
+        <a href="terms-en.html">Terms of Use</a><a href="https://github.com/Ann5t/igmp-site">Website source</a>
+        <a class="return" href="#top" aria-label="Back to top"><svg class="icon i-up" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 11h2V9h2V7h2V5h2v2h2v2h2v2h2V9h-2V7h-2V5H9V3H7v2H5v2H3v2H1z"/></svg></a></div>
+        <p>Created by <a href="https://github.com/Ann5t">Ann5t</a>. Contact the developer via the email address on their GitHub profile.</p>
+        <p lang="en">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+        <p lang="en">IGMP isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
+        </footer>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#161715">
+<meta name="referrer" content="no-referrer">
+<title>IGMP · 沉浸式游戏音乐播放器</title>
+<meta name="description" content="IGMP 是一款为工作和休息设计的游戏氛围音乐播放器。试听湖畔、雨夜和舞台的原创片段，了解 Windows 与 Android 原型。">
+<link rel="alternate" hreflang="zh-CN" href="https://ann5t.github.io/igmp-site/">
+<link rel="alternate" hreflang="en" href="https://ann5t.github.io/igmp-site/en.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="media/lake.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<meta property="og:title" content="IGMP · 沉浸式游戏音乐播放器">
+<meta property="og:description" content="IGMP 是一款为工作和休息设计的游戏氛围音乐播放器。试听湖畔、雨夜和舞台的原创片段，了解 Windows 与 Android 原型。">
+<meta property="og:image" content="https://ann5t.github.io/igmp-site/media/lake.webp">
+<script src="player.js" defer></script>
+</head>
+<body class="front">
+<a class="skip" href="#guide">跳到正文</a>
+
+    <section class="hero" id="listen" aria-label="原创声景试听" data-scene="lake">
+      <div class="art" aria-hidden="true"><picture><source media="(max-aspect-ratio: 6/5)" srcset="media/lake-tall.webp"><img src="media/lake.webp" alt="" fetchpriority="high"></picture></div>
+      <header class="mast">
+        <div class="identity"><a class="brand" href="#listen" aria-label="IGMP"><img src="icon.svg" width="36" height="36" alt="">IGMP</a><span>沉浸式游戏音乐播放器</span></div>
+        <nav aria-label="主导航"><button type="button" class="scenes js" id="open-list" aria-haspopup="dialog" aria-controls="list"><svg class="icon i-grid" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg>声景</button><a href="#guide">使用指南</a><a href="#about">关于项目</a><a href="en.html" class="lang" lang="en" hreflang="en" aria-label="English">EN</a></nav></header>
+      <div class="hud">
+        <div class="deck">
+          <div class="track" aria-live="polite" aria-atomic="true">
+            <span id="mark"><svg class="icon i-lake" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M5 1h6v2H5zM3 3h10v3h2v3H1V6h2zM0 10h16v2H0zM4 13h8v2H4z"/></svg></span>
+            <div><strong id="song" lang="en">Golden Hour</strong><span id="details">落日湖畔 · 钢琴、水波与远处的鸟鸣</span></div>
+          </div>
+          <div class="transport js">
+            <button id="prev" type="button" aria-label="上一段" title="上一段" ><svg class="icon i-back" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2h2v12H2zM12 2h2v12h-2v-2h-2v-2H8V9H6V7h2V6h2V4h2z"/></svg></button>
+            <button id="play" type="button" aria-label="播放试听" title="播放试听" ><svg class="icon i-play" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1h2v1h2v2h3v2h3v1h2v2h-2v1h-3v2H7v2H5v1H3z"/></svg><svg class="icon i-pause" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button>
+            <button id="next" type="button" aria-label="下一段" title="下一段" ><svg class="icon i-next" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12 2h2v12h-2zM2 2h2v2h2v2h2v1h2v2H8v1H6v2H4v2H2z"/></svg></button>
+          </div>
+          <div class="options js">
+            <button id="mute" type="button" aria-label="静音" title="静音" ><svg class="icon i-sound" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M0 6h3V5h1V4h1V3h1V2h2v12H6v-1H5v-1H4v-1H3v-1H0zM10 5h2v6h-2zM14 3h2v10h-2z"/></svg><svg class="icon i-mute" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M0 6h3V5h1V4h1V3h1V2h2v12H6v-1H5v-1H4v-1H3v-1H0zM10 5h2v2h2V5h2v2h-2v2h2v2h-2V9h-2v2h-2V9h2V7h-2z"/></svg></button>
+            <input id="volume" aria-label="音量" type="range" min="0" max="100" value="65">
+            <button id="full" type="button" aria-label="全屏" title="全屏" ><svg class="icon i-expand" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 1h5v2H3v3H1zM10 1h5v5h-2V3h-3zM1 10h2v3h3v2H1zM13 10h2v5h-5v-2h3z"/></svg><svg class="icon i-shrink" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 1h2v5H1V4h3zM10 1h2v3h3v2h-5zM1 10h5v5H4v-3H1zM10 10h5v2h-3v3h-2z"/></svg></button>
+          </div>
+        </div>
+        <div class="scrub js"><time id="time">0:00</time><input id="position" type="range" min="0" max="48" step=".1" value="0" aria-label="播放进度"><time id="length">0:48</time></div>
+        <p id="message" role="status"></p>
+        <audio id="audio" preload="none" src="media/lake.mp3" controls loop></audio>
+      </div>
+      <a class="reveal" href="#guide" aria-label="向下查看使用指南"><svg class="icon i-down" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 5h2v2h2v2h2v2h2V9h2V7h2V5h2v2h-2v2h-2v2H9v2H7v-2H5V9H3V7H1z"/></svg></a>
+      <dialog id="list" aria-labelledby="list-name">
+        <div class="list-head"><h2 id="list-name">声景试听</h2>
+        <button id="close" type="button" aria-label="关闭" title="关闭" ><svg class="icon i-close" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2h2v2h2v2h4V4h2V2h2v2h-2v2h-2v4h2v2h2v2h-2v-2h-2v-2H6v2H4v2H2v-2h2v-2h2V6H4V4H2z"/></svg></button></div>
+        <div class="tracks"><button class="row" type="button" data-scene="lake" aria-pressed="true">
+        <img loading="lazy" width="82" height="46" src="media/lake-thumb.webp" alt="">
+        <span><b lang="en">Golden Hour</b><small>落日湖畔 · 钢琴、水波与远处的鸟鸣</small></span>
+        <span class="duration">0:48</span><svg class="icon i-lake" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M5 1h6v2H5zM3 3h10v3h2v3H1V6h2zM0 10h16v2H0zM4 13h8v2H4z"/></svg></button><button class="row" type="button" data-scene="night" aria-pressed="false">
+        <img loading="lazy" width="82" height="46" src="media/night-thumb.webp" alt="">
+        <span><b lang="en">Nightfall</b><small>松林月夜 · 虫鸣与低声部钢琴</small></span>
+        <span class="duration">0:48</span><svg class="icon i-night" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M5 1h4v2H7v5h2v2h5v2h-2v2H5v-2H3v-2H1V5h2V3h2z"/></svg></button><button class="row" type="button" data-scene="rain" aria-pressed="false">
+        <img loading="lazy" width="82" height="46" src="media/rain-thumb.webp" alt="">
+        <span><b lang="en">Soft Rain</b><small>山间细雨 · 近处的雨滴与断续琴声</small></span>
+        <span class="duration">0:48</span><svg class="icon i-rain" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M5 1h6v2h2v2h2v4H1V5h2V3h2zM3 10h2v3H3zM7 12h2v4H7zM11 10h2v3h-2z"/></svg></button><button class="row" type="button" data-scene="storm" aria-pressed="false">
+        <img loading="lazy" width="82" height="46" src="media/storm-thumb.webp" alt="">
+        <span><b lang="en">Far Thunder</b><small>雷雨将至 · 雨幕、远雷与低音</small></span>
+        <span class="duration">0:48</span><svg class="icon i-storm" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M6 0h7L9 6h4L4 16l3-7H3z"/></svg></button><button class="row" type="button" data-scene="dawn" aria-pressed="false">
+        <img loading="lazy" width="82" height="46" src="media/dawn-thumb.webp" alt="">
+        <span><b lang="en">First Light</b><small>清晨初光 · 林间鸟鸣与轻柔和弦</small></span>
+        <span class="duration">0:48</span><svg class="icon i-dawn" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M7 0h2v3H7zM2 3h2v2H2zM12 3h2v2h-2zM5 5h6v2h2v3H3V7h2zM0 11h16v2H0zM5 14h6v2H5z"/></svg></button><button class="row" type="button" data-scene="noon" aria-pressed="false">
+        <img loading="lazy" width="82" height="46" src="media/noon-thumb.webp" alt="">
+        <span><b lang="en">High Noon</b><small>午后晴空 · 流水、鸟鸣与明亮琴音</small></span>
+        <span class="duration">0:48</span><svg class="icon i-noon" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M7 0h2v3H7zM7 13h2v3H7zM0 7h3v2H0zM13 7h3v2h-3zM4 5h1V4h6v1h1v6h-1v1H5v-1H4zM2 2h2v2H2zM12 2h2v2h-2zM2 12h2v2H2zM12 12h2v2h-2z"/></svg></button><button class="row" type="button" data-scene="remix" aria-pressed="false">
+        <img loading="lazy" width="82" height="46" src="media/remix-thumb.webp" alt="">
+        <span><b lang="en">Neon Stage</b><small>霓虹舞台 · 旋律、和声与鼓点</small></span>
+        <span class="duration">0:36</span><svg class="icon i-remix" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 5h2v7H1zM5 1h2v14H5zM9 4h2v9H9zM13 7h2v3h-2z"/></svg></button></div>
+        <p>本站仅播放原创试听片段，选中后循环播放。</p>
+      </dialog>
+    </section>
+    <main id="guide" class="wrap">
+      <section class="chapter lake">
+        <div class="text">
+          <h1>按下播放，回到手头的事。</h1>
+          <p>切出游戏去工作，耳边还留着湖水和风声。过了一阵，音乐才轻轻响起。IGMP 想留住的就是这段时间。</p>
+          <p>在应用里，阅读首次资源说明，选择 Minecraft 声景并点播放。昼夜、天气和周围的生物会慢慢变化。两首曲子之间，雨声和流水还在继续。</p>
+          <a href="#listen" class="listen-link" data-demo="rain"><svg class="icon i-rain" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M5 1h6v2h2v2h2v4H1V5h2V3h2zM3 10h2v3H3zM7 12h2v4H7zM11 10h2v3h-2z"/></svg>试听山间细雨</a>
+        </div>
+        <figure><img width="740" height="360" loading="lazy" src="media/player.webp" alt="播放器横屏界面，左下角显示曲目，中间是音量、暂停和设置"></figure>
+      </section>
+      <section id="tft" class="chapter stage">
+        <div class="text">
+          <h2>换一局，换一种节奏。</h2>
+          <p>舞台的灵感来自《云顶之弈》S10 强音争霸。一次模拟对局会改变旋律、和声与鼓点的组合。你只管听。</p>
+          <ol>
+            <li>打开设置，选择「云顶之弈 S10」。</li>
+            <li>点「切换并播放」，再点「完成」。</li>
+            <li>轻触画面唤出控件。想换一组搭配，就在设置里选「下一局」。</li>
+          </ol>
+          <a href="#listen" class="listen-link" data-demo="remix"><svg class="icon i-remix" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 5h2v7H1zM5 1h2v14H5zM9 4h2v9H9zM13 7h2v3h-2z"/></svg>试听霓虹舞台</a>
+        </div>
+        <figure><img width="390" height="844" loading="lazy" alt="S10 设置和切换按钮" src="media/zh-s10.webp"><img width="390" height="844" loading="lazy" alt="竖屏舞台播放界面" src="media/stage-player.webp"></figure>
+      </section>
+      <section class="about" id="about">
+        <h2>关于 IGMP</h2>
+        <div>
+        <p>IGMP（Immersive Game Music Player）是一款免费的独立播放器。Windows 和 Android 原型正在测试，尚未开放下载。我们计划以 GPL-3.0-only 公开自有代码。</p>
+        <p>首页提供七段原创循环试听。应用会实时调度音乐与环境声。首次使用请先阅读资源说明，只使用有权播放的音频。本站不提供游戏录音。</p>
+        <details><summary>舞台模式使用哪些数据？</summary>
+        <p>原型参考对局录像整理了时间、阵容与商店事件，用这些编码序列在本地模拟变化。它不含原视频或玩家档案，不连接游戏客户端，不调用 Riot API，也不提供实战建议。内置试听由合成器生成，可另行使用获授权的本地分轨。</p></details>
+        <details><summary>应用需要联网吗？</summary>
+        <p>舞台模式本身可离线运行。当前原型首次确认后可能先检查 Minecraft 版本并下载缺少的音频，即使之后切换到舞台。桌面版可以加 --offline 启动。</p></details>
+        </div>
+      </section>
+    </main>
+<footer class="wrap">
+        <div class="links"><strong>IGMP</strong><a href="privacy.html">隐私政策</a>
+        <a href="terms.html">使用条款</a><a href="https://github.com/Ann5t/igmp-site">网站源码</a>
+        <a class="return" href="#top" aria-label="回到顶部"><svg class="icon i-up" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 11h2V9h2V7h2V5h2v2h2v2h2v2h2V9h-2V7h-2V5H9V3H7v2H5v2H3v2H1z"/></svg></a></div>
+        <p>由 <a href="https://github.com/Ann5t">Ann5t</a> 独立开发。联系开发者请查看 GitHub 个人资料中的公开邮箱。</p>
+        <p lang="en">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+        <p lang="en">IGMP isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
+        </footer>
+</body>
+</html>

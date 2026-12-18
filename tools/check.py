@@ -1,0 +1,161 @@
+"""Check a local GitHub Pages build or an existing hosted copy with Chromium."""
+from argparse import ArgumentParser
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+import re
+from threading import Thread
+from urllib.parse import urljoin, urlparse
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1] / 'docs'
+
+
+class Handler(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+    def do_GET(self):
+        # Chrome uses byte ranges to decide whether an MP3 is seekable.
+        path = Path(self.translate_path(self.path)).resolve()
+        match = re.fullmatch(r"bytes=(\d+)-(\d*)", self.headers.get("Range", ""))
+        if not match or path.suffix != ".mp3" or not path.is_file() or not path.is_relative_to(ROOT):
+            return super().do_GET()
+        data = path.read_bytes()
+        start = int(match[1])
+        end = min(int(match[2] or len(data)-1), len(data)-1)
+        if start > end:
+            self.send_error(416)
+            return
+        self.send_response(206)
+        self.send_header("Content-Type", "audio/mpeg")
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Content-Range", f"bytes {start}-{end}/{len(data)}")
+        self.send_header("Content-Length", str(end-start+1))
+        self.end_headers()
+        try:
+            self.wfile.write(data[start:end+1])
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+            pass
+
+    def copyfile(self, source, dest):
+        try:
+            super().copyfile(source, dest)
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+            # A scene change or navigation can cancel media requests.
+            pass
+
+
+def check(browser, base):
+    page = browser.new_page(reduced_motion="reduce", viewport={"width": 1366, "height": 768})
+    page.set_default_timeout(12000)
+    errors = []
+    urls = set()
+    page.on("request", lambda r: urls.add(r.url))
+    page.on("response", lambda r: errors.append((r.url, r.status)) if r.status >= 400 else None)
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    for path in ["privacy.html", "terms.html", "privacy-en.html", "terms-en.html", "en.html", ""]:
+        page.goto(urljoin(base, path))
+        page.evaluate("document.fonts.ready")
+        assert page.evaluate("document.fonts.check('24px Lake')")
+        assert page.locator("h1").count() == 1
+        assert page.locator("html").get_attribute("lang") == ("en" if "en" in path else "zh-CN")
+        for link in page.locator("a").evaluate_all("els=>els.map(e=>e.href)"):
+            if not link.startswith(base):
+                assert link.startswith("https://github.com/Ann5t") or link.startswith("https://docs.github.com/"), link
+                continue
+            local = link.removeprefix(base).split("#")[0] or "index.html"
+            assert (ROOT/local).is_file(), link
+            target = urlparse(link).fragment
+            if target:
+                assert f'id="{target}"' in (ROOT/local).read_text(encoding="utf8")
+        for w,h in [(320,568),(390,844),(740,360),(900,1200),(1280,720),(1440,900)]:
+            page.set_viewport_size({"width":w,"height":h})
+            assert page.evaluate("document.body.scrollWidth <= innerWidth"), (path,w,h)
+    assert not [x for x in urls if ".mp3" in x], "audio must be requested only on interaction"
+    assert page.locator("#audio").evaluate("a=>a.paused")
+    print("Both languages, six routes and six viewport sizes OK. No autoplay or speculative audio.",flush=True)
+    page.locator("#play").click()
+    page.wait_for_function("audio.currentTime>.05 && !audio.paused")
+    page.locator("#play").click()
+    assert page.locator("#audio").evaluate("a=>a.paused")
+    page.locator("#mute").click()
+    assert page.evaluate("audio.muted")
+    page.locator("#mute").click()
+    assert not page.evaluate("audio.muted")
+    page.locator("#volume").press("ArrowLeft")
+    assert page.evaluate("Math.abs(audio.volume-.64)<.01")
+    page.locator("#position").press("End")
+    page.wait_for_function("audio.currentTime>45")
+    page.locator("#next").click()
+    assert page.evaluate("audio.paused")
+    page.locator("#prev").click()
+    assert page.locator("#song").inner_text()=="Golden Hour"
+    page.locator("#open-list").click()
+    page.keyboard.press("Escape")
+    assert not page.locator("#list").is_visible()
+    assert page.locator("#open-list").evaluate("el=>el===document.activeElement")
+    print("Pause, seek, mute, volume, transport and dialog focus OK.",flush=True)
+    scenes = page.locator(".row").evaluate_all("els=>els.map(e=>e.dataset.scene)")
+    assert len(scenes) == 7
+    for key in scenes:
+        page.locator("#open-list").click()
+        page.locator(f'.row[data-scene="{key}"]').click()
+        page.wait_for_function("""key => audio.currentSrc.endsWith('/'+key+'.mp3') &&
+            audio.currentTime>0.05 && !audio.paused &&
+            document.querySelector('.art img:last-child') &&
+            document.querySelector('.art picture:last-child img').currentSrc.endsWith('/'+key+'.webp')""",arg=key)
+        assert page.evaluate("Math.abs(audio.duration-Number(document.getElementById('position').max))<.15"), key
+        assert not page.locator("#message").inner_text()
+    page.locator("#full").click()
+    page.wait_for_selector("#full.on")
+    page.wait_for_selector("#listen.quiet",state="attached")
+    page.mouse.move(240,147)
+    page.wait_for_selector("#listen.quiet",state="detached")
+    page.locator("#full").click()
+    page.wait_for_selector("#full.on",state="detached")
+    page.locator("[data-demo=rain]").click()
+    page.wait_for_function("audio.currentSrc.endsWith('/rain.mp3') && !audio.paused && audio.currentTime>0")
+    page.locator("[data-demo=remix]").click()
+    page.wait_for_function("audio.currentSrc.endsWith('/remix.mp3') && !audio.paused && audio.currentTime>0")
+    assert not errors, errors
+    assert all(url.startswith(base) for url in urls), urls
+    print("All seven clips and landscapes OK. Fullscreen, idle, wake, and guide links OK.",flush=True)
+    page.close()
+    mobile = browser.new_page(has_touch=True,is_mobile=True,viewport={"width":390,"height":844})
+    mobile.on("pageerror",lambda e: errors.append(str(e)))
+    mobile.goto(urljoin(base,"en.html"))
+    mobile.tap("#open-list")
+    mobile.tap('[data-scene="rain"].row')
+    mobile.wait_for_function("audio.currentTime>.05 && !audio.paused && document.querySelector('.art picture:last-child img').currentSrc.endsWith('rain-tall.webp')")
+    mobile.tap("#play")
+    assert mobile.evaluate("audio.paused")
+    mobile.set_viewport_size({"width":844,"height":390})
+    mobile.wait_for_function("document.querySelector('.art picture:last-child img').currentSrc.endsWith('rain.webp')")
+    mobile.tap("#next")
+    mobile.tap("#play")
+    mobile.wait_for_function("audio.currentTime>0 && !audio.paused")
+    mobile.tap("#mute")
+    assert mobile.evaluate("audio.muted")
+    assert not errors, errors
+    print("Touch controls, portrait/landscape art direction and rotation OK.",flush=True)
+    mobile.close()
+
+
+if __name__ == "__main__":
+    parser=ArgumentParser()
+    parser.add_argument("--url",help="base URL of the published site, with trailing slash")
+    args=parser.parse_args()
+    server=None
+    if not args.url:
+        server=ThreadingHTTPServer(("127.0.0.1",0),partial(Handler,directory=str(ROOT)))
+        Thread(target=server.serve_forever,daemon=True).start()
+    try:
+        with sync_playwright() as p:
+            browser=p.chromium.launch()
+            check(browser, args.url or f"http://127.0.0.1:{server.server_port}/")
+            browser.close()
+    finally:
+        if server:
+            server.shutdown()
+            server.server_close()

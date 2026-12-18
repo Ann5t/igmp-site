@@ -1,0 +1,201 @@
+"""Render self-contained, linkable English and Chinese pages. Python 3.10+, no packages."""
+from html import escape
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1] / 'docs'
+REPO = 'https://github.com/Ann5t/igmp-site'
+SITE = 'https://ann5t.github.io/igmp-site/'
+GROUP = 'Immersive Game Music Player'
+SCENES = [
+    ('lake','Golden Hour','落日湖畔','钢琴、水波与远处的鸟鸣','Piano, ripples and distant birds'),
+    ('night','Nightfall','松林月夜','虫鸣与低声部钢琴','Crickets and low piano notes'),
+    ('rain','Soft Rain','山间细雨','近处的雨滴与断续琴声','Raindrops and a sparse melody'),
+    ('storm','Far Thunder','雷雨将至','雨幕、远雷与低音','Steady rain and distant thunder'),
+    ('dawn','First Light','清晨初光','林间鸟鸣与轻柔和弦','Birdsong and soft chords'),
+    ('noon','High Noon','午后晴空','流水、鸟鸣与明亮琴音','Running water and bright piano'),
+    ('remix','Neon Stage','霓虹舞台','旋律、和声与鼓点','Lead, chords and drums'),
+]
+PATHS = {
+    'grid':'M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z',
+    'back':'M2 2h2v12H2zM12 2h2v12h-2v-2h-2v-2H8V9H6V7h2V6h2V4h2z',
+    'next':'M12 2h2v12h-2zM2 2h2v2h2v2h2v1h2v2H8v1H6v2H4v2H2z',
+    'play':'M3 1h2v1h2v2h3v2h3v1h2v2h-2v1h-3v2H7v2H5v1H3z',
+    'pause':'M3 2h4v12H3zM9 2h4v12H9z',
+    'sound':'M0 6h3V5h1V4h1V3h1V2h2v12H6v-1H5v-1H4v-1H3v-1H0zM10 5h2v6h-2zM14 3h2v10h-2z',
+    'mute':'M0 6h3V5h1V4h1V3h1V2h2v12H6v-1H5v-1H4v-1H3v-1H0zM10 5h2v2h2V5h2v2h-2v2h2v2h-2V9h-2v2h-2V9h2V7h-2z',
+    'expand':'M1 1h5v2H3v3H1zM10 1h5v5h-2V3h-3zM1 10h2v3h3v2H1zM13 10h2v5h-5v-2h3z',
+    'shrink':'M4 1h2v5H1V4h3zM10 1h2v3h3v2h-5zM1 10h5v5H4v-3H1zM10 10h5v2h-3v3h-2z',
+    'down':'M1 5h2v2h2v2h2v2h2V9h2V7h2V5h2v2h-2v2h-2v2H9v2H7v-2H5V9H3V7H1z',
+    'up':'M1 11h2V9h2V7h2V5h2v2h2v2h2v2h2V9h-2V7h-2V5H9V3H7v2H5v2H3v2H1z',
+    'close':'M2 2h2v2h2v2h4V4h2V2h2v2h-2v2h-2v4h2v2h2v2h-2v-2h-2v-2H6v2H4v2H2v-2h2v-2h2V6H4V4H2z',
+    'lake':'M5 1h6v2H5zM3 3h10v3h2v3H1V6h2zM0 10h16v2H0zM4 13h8v2H4z',
+    'night':'M5 1h4v2H7v5h2v2h5v2h-2v2H5v-2H3v-2H1V5h2V3h2z',
+    'dawn':'M7 0h2v3H7zM2 3h2v2H2zM12 3h2v2h-2zM5 5h6v2h2v3H3V7h2zM0 11h16v2H0zM5 14h6v2H5z',
+    'noon':'M7 0h2v3H7zM7 13h2v3H7zM0 7h3v2H0zM13 7h3v2h-3zM4 5h1V4h6v1h1v6h-1v1H5v-1H4zM2 2h2v2H2zM12 2h2v2h-2zM2 12h2v2H2zM12 12h2v2h-2z',
+    'rain':'M5 1h6v2h2v2h2v4H1V5h2V3h2zM3 10h2v3H3zM7 12h2v4H7zM11 10h2v3h-2z',
+    'storm':'M6 0h7L9 6h4L4 16l3-7H3z',
+    'remix':'M1 5h2v7H1zM5 1h2v14H5zM9 4h2v9H9zM13 7h2v3h-2z',
+}
+def icon(name):
+    return f'<svg class="icon i-{name}" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="{PATHS[name]}"/></svg>'
+
+def artwork(name):
+    return f'<picture><source media="(max-aspect-ratio: 6/5)" srcset="media/{name}-tall.webp"><img src="media/{name}.webp" alt="" fetchpriority="high"></picture>'
+
+def build(en):
+    def t(zh,eng): return eng if en else zh
+    lang=t('zh-CN','en')
+    home=t('index.html','en.html')
+    suffix=t('','-en')
+    other_suffix=t('-en','')
+    def filename(p):
+        return home if not p else f'{p}{suffix}.html'
+    def nav(p):
+        other=t('en.html','index.html') if not p else f'{p}{other_suffix}.html'
+        brand=f'<a class="brand" href="{home if p else "#listen"}" aria-label="IGMP"><img src="icon.svg" width="36" height="36" alt="">IGMP</a>'
+        sections=f'<a href="{home if p else ""}#guide">{t("使用指南","Guide")}</a><a href="{home if p else ""}#about">{t("关于项目","About")}</a>'
+        menu='' if p else f'<button type="button" class="scenes js" id="open-list" aria-haspopup="dialog" aria-controls="list">{icon("grid")}{t("声景","Scenes")}</button>'
+        return f"""<header class="mast">
+        <div class="identity">{brand}<span>{t('沉浸式游戏音乐播放器',GROUP)}</span></div>
+        <nav aria-label="{t('主导航','Main')}">{menu}{sections}<a href="{other}" class="lang" lang="{t('en','zh-CN')}" hreflang="{t('en','zh-CN')}" aria-label="{t('English','切换中文')}">{t('EN','中文')}</a></nav></header>"""
+    def footer():
+        return f"""<footer class="wrap">
+        <div class="links"><strong>IGMP</strong><a href="{filename('privacy')}">{t('隐私政策','Privacy Policy')}</a>
+        <a href="{filename('terms')}">{t('使用条款','Terms of Use')}</a><a href="{REPO}">{t('网站源码','Website source')}</a>
+        <a class="return" href="#top" aria-label="{t('回到顶部','Back to top')}">{icon('up')}</a></div>
+        <p>{t('由','Created by')} <a href="https://github.com/Ann5t">Ann5t</a>{t(' 独立开发。联系开发者请查看 GitHub 个人资料中的公开邮箱。','. Contact the developer via the email address on their GitHub profile.')}</p>
+        <p lang="en">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+        <p lang="en">IGMP isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
+        </footer>"""
+    def page(p,title,description,body):
+        html=f"""<!doctype html>
+<html lang="{lang}" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#161715">
+<meta name="referrer" content="no-referrer">
+<title>{escape(title)}</title>
+<meta name="description" content="{escape(description)}">
+<link rel="alternate" hreflang="zh-CN" href="{SITE}{p+'.html' if p else ''}">
+<link rel="alternate" hreflang="en" href="{SITE}{p+'-en.html' if p else 'en.html'}">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="media/lake.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<meta property="og:title" content="{escape(title)}">
+<meta property="og:description" content="{escape(description)}">
+<meta property="og:image" content="{SITE}media/lake.webp">
+{'' if p else '<script src="player.js" defer></script>'}
+</head>
+<body class="{'legal' if p else 'front'}">
+<a class="skip" href="#{'text' if p else 'guide'}">{t('跳到正文','Skip to content')}</a>
+{body}
+{footer()}
+</body>
+</html>"""
+        (ROOT/filename(p)).write_text(html+'\n',encoding='utf-8',newline='\n')
+
+    def scene_row(i,s):
+        key,title,cn,sub,eng=s
+        text=eng if en else cn+' · '+sub
+        duration=36 if key=='remix' else 48
+        return f"""<button class="row" type="button" data-scene="{key}" aria-pressed="{'true' if not i else 'false'}">
+        <img loading="lazy" width="82" height="46" src="media/{key}-thumb.webp" alt="">
+        <span><b lang="en">{title}</b><small>{text}</small></span>
+        <span class="duration">0:{duration}</span>{icon(key)}</button>"""
+    def control(key,label,icons,attrs=''):
+        return f'<button id="{key}" type="button" aria-label="{label}" title="{label}" {attrs}>'+''.join(map(icon,icons))+'</button>'
+    preview=f"""
+    <section class="hero" id="listen" aria-label="{t('原创声景试听','Original soundscape previews')}" data-scene="lake">
+      <div class="art" aria-hidden="true">{artwork('lake')}</div>
+      {nav('')}
+      <div class="hud">
+        <div class="deck">
+          <div class="track" aria-live="polite" aria-atomic="true">
+            <span id="mark">{icon('lake')}</span>
+            <div><strong id="song" lang="en">Golden Hour</strong><span id="details">{t('落日湖畔 · 钢琴、水波与远处的鸟鸣','Piano, ripples and distant birds')}</span></div>
+          </div>
+          <div class="transport js">
+            {control('prev',t('上一段','Previous scene'),['back'])}
+            {control('play',t('播放试听','Play preview'),['play','pause'])}
+            {control('next',t('下一段','Next scene'),['next'])}
+          </div>
+          <div class="options js">
+            {control('mute',t('静音','Mute'),['sound','mute'])}
+            <input id="volume" aria-label="{t('音量','Volume')}" type="range" min="0" max="100" value="65">
+            {control('full',t('全屏','Enter fullscreen'),['expand','shrink'])}
+          </div>
+        </div>
+        <div class="scrub js"><time id="time">0:00</time><input id="position" type="range" min="0" max="48" step=".1" value="0" aria-label="{t('播放进度','Seek')}"><time id="length">0:48</time></div>
+        <p id="message" role="status"></p>
+        <audio id="audio" preload="none" src="media/lake.mp3" controls loop></audio>
+      </div>
+      <a class="reveal" href="#guide" aria-label="{t('向下查看使用指南','Scroll to the guide')}">{icon('down')}</a>
+      <dialog id="list" aria-labelledby="list-name">
+        <div class="list-head"><h2 id="list-name">{t('声景试听','Soundscapes')}</h2>
+        {control('close', t('关闭','Close'),['close'])}</div>
+        <div class="tracks">{''.join(scene_row(i,s) for i,s in enumerate(SCENES))}</div>
+        <p>{t('本站仅播放原创试听片段，选中后循环播放。','Choose a scene to loop an original audio preview.')}</p>
+      </dialog>
+    </section>"""
+    desc=t('IGMP 是一款为工作和休息设计的游戏氛围音乐播放器。试听湖畔、雨夜和舞台的原创片段，了解 Windows 与 Android 原型。','IGMP is an ambient music player for work and rest. Listen to original soundscapes and explore the Windows and Android prototype.')
+    guide=f"""
+    <main id="guide" class="wrap">
+      <section class="chapter lake">
+        <div class="text">
+          <h1>{t("按下播放，回到手头的事。","Press play and get back to your day.")}</h1>
+          <p>{t("切出游戏去工作，耳边还留着湖水和风声。过了一阵，音乐才轻轻响起。IGMP 想留住的就是这段时间。","You switch away from a game to get some work done. The water keeps moving. A while later, the music comes back. That quiet stretch of time inspired IGMP.")}</p>
+          <p>{t("在应用里，阅读首次资源说明，选择 Minecraft 声景并点播放。昼夜、天气和周围的生物会慢慢变化。两首曲子之间，雨声和流水还在继续。","Read the first-run notice, choose the Minecraft soundscape and press play. Daylight, weather and nearby wildlife change over time. Between tracks, the rain and the river keep you company.")}</p>
+          <a href="#listen" class="listen-link" data-demo="rain">{icon("rain")}{t("试听山间细雨","Listen to Soft Rain")}</a>
+        </div>
+        <figure><img width="740" height="360" loading="lazy" src="media/player.webp" alt="{t("播放器横屏界面，左下角显示曲目，中间是音量、暂停和设置","Landscape player with a track title, volume, pause and settings controls")}"></figure>
+      </section>
+      <section id="tft" class="chapter stage">
+        <div class="text">
+          <h2>{t("换一局，换一种节奏。","A new mix with every match.")}</h2>
+          <p>{t("舞台的灵感来自《云顶之弈》S10 强音争霸。一次模拟对局会改变旋律、和声与鼓点的组合。你只管听。","Inspired by Teamfight Tactics Set 10, Remix Rumble, the stage changes its lead, chords and drums as a simulated match unfolds.")}</p>
+          <ol>
+            <li>{t("打开设置，选择「云顶之弈 S10」。","Open Settings and select TFT Set 10.")}</li>
+            <li>{t("点「切换并播放」，再点「完成」。","Select Switch and play, then Done.")}</li>
+            <li>{t("轻触画面唤出控件。想换一组搭配，就在设置里选「下一局」。","Tap the artwork to reveal the controls. Choose Next match in Settings to start a fresh mix.")}</li>
+          </ol>
+          <a href="#listen" class="listen-link" data-demo="remix">{icon("remix")}{t("试听霓虹舞台","Listen to Neon Stage")}</a>
+        </div>
+        <figure><img width="390" height="844" loading="lazy" alt="{t("S10 设置和切换按钮","Set 10 settings with the Switch and play button")}" src="media/{t("zh","en")}-s10.webp"><img width="390" height="844" loading="lazy" alt="{t("竖屏舞台播放界面","Stage playback with all three musical parts")}" src="media/stage-player.webp"></figure>
+      </section>
+      <section class="about" id="about">
+        <h2>{t("关于 IGMP","About IGMP")}</h2>
+        <div>
+        <p>{t("IGMP（Immersive Game Music Player）是一款免费的独立播放器。Windows 和 Android 原型正在测试，尚未开放下载。我们计划以 GPL-3.0-only 公开自有代码。","IGMP stands for Immersive Game Music Player. The free Windows and Android prototypes are in testing. No public download is available yet. We plan to release our code under GPL-3.0-only.")}</p>
+        <p>{t("首页提供七段原创循环试听。应用会实时调度音乐与环境声。首次使用请先阅读资源说明，只使用有权播放的音频。本站不提供游戏录音。","The seven loops above are original previews. The app schedules music and ambient sounds in real time. Read the first-run notice and only use audio you have the right to play. This site hosts no game recordings.")}</p>
+        <details><summary>{t("舞台模式使用哪些数据？","What data does the stage use?")}</summary>
+        <p>{t("原型参考对局录像整理了时间、阵容与商店事件，用这些编码序列在本地模拟变化。它不含原视频或玩家档案，不连接游戏客户端，不调用 Riot API，也不提供实战建议。内置试听由合成器生成，可另行使用获授权的本地分轨。","The prototype uses coded timing, lineup and shop events derived from observations of recorded matches. The simulation runs locally without the source videos or player profiles. It does not connect to the game client, use Riot APIs or offer gameplay advice. The demo uses synthesized music and can also play authorized local stems.")}</p></details>
+        <details><summary>{t("应用需要联网吗？","Does the app need an internet connection?")}</summary>
+        <p>{t("舞台模式本身可离线运行。当前原型首次确认后可能先检查 Minecraft 版本并下载缺少的音频，即使之后切换到舞台。桌面版可以加 --offline 启动。","The stage runs offline. On first use, after you accept the resource notice, the prototype may check Minecraft versions and download missing audio before you switch to the stage. Start the desktop version with --offline to avoid those requests.")}</p></details>
+        </div>
+      </section>
+    </main>"""
+    page('',t('IGMP · 沉浸式游戏音乐播放器','IGMP · '+GROUP),desc,preview+guide)
+    policies(en,nav,page,filename,t)
+
+
+def policies(en,nav,page,filename,t):
+    for name,title,sections in (
+        ('privacy',t('隐私政策','Privacy Policy'),[
+         (t('官网试听','Website previews'),t('本站不要求登录，不设置分析或广告追踪。试听文件、字体与图片均从本站加载。播放器状态只保留在当前页面内，浏览器可能缓存静态资源。','No login is required. We do not use analytics or advertising trackers. This site serves its own audio, fonts and images. Player state lasts for the current page only. Your browser may cache static files.')),
+         ('GitHub Pages',t('GitHub Pages 托管本站。为保障安全，GitHub 会记录访问者的 IP 地址。打开外部链接后，对方网站的隐私政策适用。','GitHub Pages hosts this site. GitHub logs visitor IP addresses for security. External links are covered by the destination site’s privacy policy.')+' <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">'+t('GitHub 隐私声明','GitHub Privacy Statement')+'</a>'),
+         (t('应用原型','App prototype'),t('应用无需账号。本机保存播放偏好、模拟状态、资源缓存和诊断记录，包括本地安装与会话标识、事件时间、资源编号和错误状态。诊断记录用于排查播放问题，会跨会话留存，不会自动上传。请勿在公开反馈中附上个人信息或完整日志。','The app requires no account. Preferences, simulation state, cached audio and diagnostics stay on the device. For troubleshooting, logs retain local installation and session identifiers, event times, resource identifiers and errors across sessions. The app does not automatically upload diagnostics. Please keep personal details and full logs out of public reports.')),
+         (t('联网与清理','Network access and deletion'),t('确认首次说明后，原型的联网模式可向官方资源服务请求版本清单及音频。服务端会收到 IP 地址和所请求的资源标识。桌面版可用 --offline 启动。清除应用数据会移除保存在其中的偏好、记录和缓存。操作前请备份自行放入的音频。','After the first-run notice is accepted, the online prototype can request version lists and audio from official resource servers. Those servers receive your IP address and requested asset identifiers. On desktop, --offline disables these requests. Clearing app data removes local preferences, logs and caches from that storage. Back up any audio you have placed there first.'))]),
+        ('terms',t('使用条款','Terms of Use'),[
+         (t('试听与测试','Preview access'),t('此站展示 IGMP 的开发原型，提供原创片段供个人试听。测试版本的功能和可用性可能变化。当前没有公开安装包。','This site presents the IGMP prototype and offers original excerpts for personal listening. Features and availability may change during testing. There is currently no public installer.')),
+         (t('音频与权利','Audio and rights'),t('仅使用你有权使用的录音和分轨。使用本产品不会赋予你获取、再分发或改编第三方内容的权利。相关录音、游戏名称和商标属于各自权利人。','Use only recordings and stems you have permission to use. This product does not grant rights to acquire, redistribute or adapt third-party content. Recordings, game names and trademarks belong to their respective owners.')),
+         (t('代码许可','Code license'),t('本站自有代码采用 GPL-3.0-only。该许可不涵盖独立的插画、试听录音、商标或游戏素材。应用源码与本站源码分开管理。','The original website code is licensed under GPL-3.0-only. This license does not cover the separate illustrations, audio previews, trademarks or game assets. The app and website source are maintained separately.')+f' <a href="{REPO}/blob/main/LICENSE">GPL-3.0-only</a>'),
+         (t('独立项目','Independent project'),t('IGMP 由 Ann5t 独立开发。产品未获 Mojang、Microsoft 或 Riot Games 赞助、认可或背书。舞台模式只用于听音乐，不提供对局分析、操作建议或赛事服务。','Ann5t develops IGMP independently. Mojang, Microsoft and Riot Games do not sponsor or endorse it. The stage is for listening only. It provides no match analysis, gameplay advice or tournament services.'))])
+    ):
+        article=''.join(f'<section><h2>{heading}</h2><p>{text}</p></section>' for heading,text in sections)
+        page(name,title+' · IGMP',title+' · '+GROUP,nav(name)+f'<main id="text" class="policy wrap"><h1>{title}</h1><p>{t("更新于 2026 年 12 月 18 日","Updated December 18, 2026")}</p>{article}<a class="listen-link" href="{filename("")}">{t("返回试听","Back to listening")}</a></main>')
+
+
+if __name__ == '__main__':
+    for english in (False, True):
+        build(english)
