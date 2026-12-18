@@ -91,6 +91,8 @@ def check(browser, base):
         page.evaluate("document.fonts.ready")
         assert page.evaluate("document.fonts.check('24px Lake')")
         assert page.locator("h1").count() == 1
+        if path in ("", "en.html"):
+            assert page.locator('#about a[href="https://github.com/Ann5t/IGMP"]').count() == 1
         assert page.locator("html").get_attribute("lang") == ("en" if "en" in path else "zh-CN")
         for link in page.locator("a").evaluate_all("els=>els.map(e=>e.href)"):
             if not link.startswith(base):

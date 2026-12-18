@@ -2,7 +2,7 @@
 
 [中文官网](https://ann5t.github.io/igmp-site/) · [English](https://ann5t.github.io/igmp-site/en.html) · [Set 10 walkthrough](https://ann5t.github.io/igmp-site/en.html#tft)
 
-IGMP is a background audio player for work and rest. The Windows and Android prototypes are in testing. This repository contains the website, seven original listening previews, the guide and product policies. The app itself has no public download yet.
+IGMP is a background audio player for work and rest. The Windows and Android prototypes are in testing. This repository contains the website, seven original listening previews, the guide and product policies. The [app source and build instructions](https://github.com/Ann5t/IGMP) are available under GPL-3.0-only. There is no public installer yet.
 
 ## Listening
 

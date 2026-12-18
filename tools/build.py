@@ -4,6 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / 'docs'
 REPO = 'https://github.com/Ann5t/igmp-site'
+APP_REPO = 'https://github.com/Ann5t/IGMP'
 SITE = 'https://ann5t.github.io/igmp-site/'
 GROUP = 'Immersive Game Music Player'
 SCENES = [
@@ -166,12 +167,12 @@ def build(en):
       <section class="about" id="about">
         <h2>{t("关于 IGMP","About IGMP")}</h2>
         <div>
-        <p>{t("IGMP（Immersive Game Music Player）是一款免费的独立播放器。Windows 和 Android 原型正在测试，尚未开放下载。我们计划以 GPL-3.0-only 公开自有代码。","IGMP stands for Immersive Game Music Player. The free Windows and Android prototypes are in testing. No public download is available yet. We plan to release our code under GPL-3.0-only.")}</p>
+        <p>{t("IGMP（Immersive Game Music Player）是一款免费的独立播放器。Windows 和 Android 仍在测试，暂未提供安装包。","IGMP stands for Immersive Game Music Player. The free Windows and Android prototypes are in testing. Installers are not yet available.")} <a href="{APP_REPO}">{t("查看应用源码与构建说明","View the app source and build instructions")}</a> · GPL-3.0-only</p>
         <p>{t("首页提供七段原创循环试听。应用会实时调度音乐与环境声。首次使用请先阅读资源说明，只使用有权播放的音频。本站不提供游戏录音。","The seven loops above are original previews. The app schedules music and ambient sounds in real time. Read the first-run notice and only use audio you have the right to play. This site hosts no game recordings.")}</p>
         <details><summary>{t("舞台模式使用哪些数据？","What data does the stage use?")}</summary>
-        <p>{t("原型参考对局录像整理了时间、阵容与商店事件，用这些编码序列在本地模拟变化。它不含原视频或玩家档案，不连接游戏客户端，不调用 Riot API，也不提供实战建议。内置试听由合成器生成，可另行使用获授权的本地分轨。","The prototype uses coded timing, lineup and shop events derived from observations of recorded matches. The simulation runs locally without the source videos or player profiles. It does not connect to the game client, use Riot APIs or offer gameplay advice. The demo uses synthesized music and can also play authorized local stems.")}</p></details>
+        <p>{t("早期研究参考了对局录像。公开源码使用独立生成的回合、阵容与商店事件，在本机运行模拟。它不含录像或玩家档案，不连接游戏客户端，不调用 Riot API，也不提供实战建议。试听用原创合成音，也可以使用获授权的本地分轨。","Early research drew on recorded matches. The public source generates its own rounds, lineups and shop events locally. It includes no match videos or player profiles, does not connect to the game client or Riot APIs, and offers no gameplay advice. You can listen to synthesized demos or use licensed local stems.")}</p></details>
         <details><summary>{t("应用需要联网吗？","Does the app need an internet connection?")}</summary>
-        <p>{t("舞台模式本身可离线运行。当前原型首次确认后可能先检查 Minecraft 版本并下载缺少的音频，即使之后切换到舞台。桌面版可以加 --offline 启动。","The stage runs offline. On first use, after you accept the resource notice, the prototype may check Minecraft versions and download missing audio before you switch to the stage. Start the desktop version with --offline to avoid those requests.")}</p></details>
+        <p>{t("默认构建的两种模式都可以离线播放，使用本地音频或内置原创试听。只有另行启用联网实验并确认资源说明后，应用才可能检查 Minecraft 版本和请求音频。","Both modes work offline in the default build with local audio or original demos. Only builds with the network experiment enabled can check Minecraft versions and request audio after you accept a separate resource notice.")}</p></details>
         </div>
       </section>
     </main>"""
@@ -185,7 +186,7 @@ def policies(en,nav,page,filename,t):
          (t('官网试听','Website previews'),t('本站不要求登录，不设置分析或广告追踪。试听文件、字体与图片均从本站加载。播放器状态只保留在当前页面内，浏览器可能缓存静态资源。','No login is required. We do not use analytics or advertising trackers. This site serves its own audio, fonts and images. Player state lasts for the current page only. Your browser may cache static files.')),
          ('GitHub Pages',t('GitHub Pages 托管本站。为保障安全，GitHub 会记录访问者的 IP 地址。打开外部链接后，对方网站的隐私政策适用。','GitHub Pages hosts this site. GitHub logs visitor IP addresses for security. External links are covered by the destination site’s privacy policy.')+' <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">'+t('GitHub 隐私声明','GitHub Privacy Statement')+'</a>'),
          (t('应用原型','App prototype'),t('应用无需账号。本机保存播放偏好、模拟状态、资源缓存和诊断记录，包括本地安装与会话标识、事件时间、资源编号和错误状态。诊断记录用于排查播放问题，会跨会话留存，不会自动上传。请勿在公开反馈中附上个人信息或完整日志。','The app requires no account. Preferences, simulation state, cached audio and diagnostics stay on the device. For troubleshooting, logs retain local installation and session identifiers, event times, resource identifiers and errors across sessions. The app does not automatically upload diagnostics. Please keep personal details and full logs out of public reports.')),
-         (t('联网与清理','Network access and deletion'),t('确认首次说明后，原型的联网模式可向官方资源服务请求版本清单及音频。服务端会收到 IP 地址和所请求的资源标识。桌面版可用 --offline 启动。清除应用数据会移除保存在其中的偏好、记录和缓存。操作前请备份自行放入的音频。','After the first-run notice is accepted, the online prototype can request version lists and audio from official resource servers. Those servers receive your IP address and requested asset identifiers. On desktop, --offline disables these requests. Clearing app data removes local preferences, logs and caches from that storage. Back up any audio you have placed there first.'))]),
+         (t('联网与清理','Network access and deletion'),t('默认构建不联网获取资源。启用联网实验并另行确认后，应用可向官方资源服务请求版本清单及音频。服务端会收到 IP 地址和所请求的资源标识。桌面版可用 --offline 启动。清除应用数据会移除保存在其中的偏好、记录和缓存。操作前请备份自行放入的音频。','The default build does not fetch online resources. Experimental network builds can request version lists and audio from official resource servers after separate confirmation. Those servers receive your IP address and requested asset identifiers. On desktop, --offline disables these requests. Clearing app data removes local preferences, logs and caches from that storage. Back up any audio you have placed there first.'))]),
         ('terms',t('使用条款','Terms of Use'),[
          (t('试听与测试','Preview access'),t('此站展示 IGMP 的开发原型，提供原创片段供个人试听。测试版本的功能和可用性可能变化。当前没有公开安装包。','This site presents the IGMP prototype and offers original excerpts for personal listening. Features and availability may change during testing. There is currently no public installer.')),
          (t('音频与权利','Audio and rights'),t('仅使用你有权使用的录音和分轨。使用本产品不会赋予你获取、再分发或改编第三方内容的权利。相关录音、游戏名称和商标属于各自权利人。','Use only recordings and stems you have permission to use. This product does not grant rights to acquire, redistribute or adapt third-party content. Recordings, game names and trademarks belong to their respective owners.')),
