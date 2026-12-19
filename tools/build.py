@@ -5,6 +5,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1] / 'docs'
 REPO = 'https://github.com/Ann5t/igmp-site'
 APP_REPO = 'https://github.com/Ann5t/IGMP'
+MINECRAFT_ALBUM = 'https://c418.bandcamp.com/album/minecraft-volume-alpha'
+SET10_ALBUM = 'https://music.apple.com/us/album/remix-rumble-original-soundtrack-from-teamfight-tactics/1834244806'
 SITE = 'https://ann5t.github.io/igmp-site/'
 GROUP = 'Immersive Game Music Player'
 SCENES = [
@@ -106,6 +108,7 @@ def build(en):
         <span class="duration">0:{duration}</span>{icon(key)}</button>"""
     def control(key,label,icons,attrs=''):
         return f'<button id="{key}" type="button" aria-label="{label}" title="{label}" {attrs}>'+''.join(map(icon,icons))+'</button>'
+    demo_notice = t("原创示例，非游戏原声", "Original demo · No game audio")
     preview=f"""
     <section class="hero" id="listen" aria-label="{t('原创声景试听','Original soundscape previews')}" data-scene="lake">
       <div class="art" aria-hidden="true">{artwork('lake')}</div>
@@ -118,7 +121,7 @@ def build(en):
           </div>
           <div class="transport js">
             {control('prev',t('上一段','Previous scene'),['back'])}
-            {control('play',t('播放试听','Play preview'),['play','pause'])}
+            {control('play',t('播放试听','Play preview'),['play','pause'],'aria-describedby="demo-note"')}
             {control('next',t('下一段','Next scene'),['next'])}
           </div>
           <div class="options js">
@@ -127,19 +130,23 @@ def build(en):
             {control('full',t('全屏','Enter fullscreen'),['expand','shrink'])}
           </div>
         </div>
+        <div class="source-note">
+          <span id="demo-note">{demo_notice}</span>
+          <a href="#soundtracks">{t("原声在哪听？","Soundtracks")}</a>
+        </div>
         <div class="scrub js"><time id="time">0:00</time><input id="position" type="range" min="0" max="48" step=".1" value="0" aria-label="{t('播放进度','Seek')}"><time id="length">0:48</time></div>
         <p id="message" role="status"></p>
-        <audio id="audio" preload="none" src="media/lake.mp3" controls loop></audio>
+        <audio id="audio" aria-describedby="demo-note" preload="none" src="media/lake.mp3" controls loop></audio>
       </div>
       <a class="reveal" href="#guide" aria-label="{t('向下查看使用指南','Scroll to the guide')}">{icon('down')}</a>
       <dialog id="list" aria-labelledby="list-name">
-        <div class="list-head"><h2 id="list-name">{t('声景试听','Soundscapes')}</h2>
+        <div class="list-head"><div><h2 id="list-name">{t('声景试听','Soundscapes')}</h2><small>{demo_notice}</small></div>
         {control('close', t('关闭','Close'),['close'])}</div>
         <div class="tracks">{''.join(scene_row(i,s) for i,s in enumerate(SCENES))}</div>
-        <p>{t('本站仅播放原创试听片段，选中后循环播放。','Choose a scene to loop an original audio preview.')}</p>
+        <p>{t('选择一段，循环播放。','Choose a scene to loop it.')}</p>
       </dialog>
     </section>"""
-    desc=t('IGMP 是一款为工作和休息设计的游戏氛围音乐播放器。试听湖畔、雨夜和舞台的原创片段，了解 Windows 与 Android 原型。','IGMP is an ambient music player for work and rest. Listen to original soundscapes and explore the Windows and Android prototype.')
+    desc=t('IGMP 让音乐随天气和对局变化。网页提供七段原创示例，非游戏原声。查看 Minecraft 和云顶之弈 S10 的原声专辑与播放器使用方法。','IGMP adapts music to weather and simulated matches. Try seven original demos, then find the Minecraft and TFT Set 10 soundtrack albums and learn how the player works.')
     guide=f"""
     <main id="guide" class="wrap">
       <section class="chapter lake">
@@ -147,7 +154,7 @@ def build(en):
           <h1>{t("按下播放，回到手头的事。","Press play and get back to your day.")}</h1>
           <p>{t("切出游戏去工作，耳边还留着湖水和风声。过了一阵，音乐才轻轻响起。IGMP 想留住的就是这段时间。","You switch away from a game to get some work done. The water keeps moving. A while later, the music comes back. That quiet stretch of time inspired IGMP.")}</p>
           <p>{t("在应用的「本机声景库」里，点「Minecraft Java 版」旁的「播放」。首次使用这个声景时，请阅读资源说明，确认有权使用相关音频后点「同意并播放」。昼夜、天气和周围的生物会慢慢变化。两首曲子之间，雨声和流水还在继续。","In the app’s Local library, tap Play next to Minecraft Java. The first time you use this soundscape, read the notice and select Agree and play if you have permission to use the audio. Daylight, weather and nearby wildlife change over time. Between tracks, the rain and the river keep you company.")}</p>
-          <a href="#listen" class="listen-link" data-demo="rain">{icon("rain")}{t("试听山间细雨","Listen to Soft Rain")}</a>
+          <a href="#listen" class="listen-link" data-demo="rain">{icon("rain")}{t("试听原创示例《山间细雨》","Play the Soft Rain demo")}</a>
         </div>
         <figure><img width="740" height="360" loading="lazy" src="media/player.webp" alt="{t("播放器横屏界面，左下角显示曲目，中间是音量、暂停和设置","Landscape player with a track title, volume, pause and settings controls")}"></figure>
       </section>
@@ -160,15 +167,30 @@ def build(en):
             <li>{t("点「云顶之弈 S10 · 强音争霸」旁的「播放」。","Tap Play next to TFT Set 10 · Remix Rumble to hear the opening theme.")}</li>
             <li>{t("轻触画面唤出控件。点「设置 → 下一局」换一组搭配。","Tap the artwork to reveal the controls. Choose Next match in Settings to start a fresh mix.")}</li>
           </ol>
-          <a href="#listen" class="listen-link" data-demo="remix">{icon("remix")}{t("试听霓虹舞台","Listen to Neon Stage")}</a>
+          <a href="#listen" class="listen-link" data-demo="remix">{icon("remix")}{t("试听原创示例《霓虹舞台》","Play the Neon Stage demo")}</a>
         </div>
         <figure><img width="390" height="844" loading="lazy" alt="{t("本机声景库中，云顶之弈 S10 右侧有播放按钮","Local library with a Play button next to TFT Set 10")}" src="media/library-{t("zh","en")}.png"><img width="390" height="844" loading="lazy" alt="{t("竖屏舞台播放界面","Stage playback with all three musical parts")}" src="media/stage-player.webp"></figure>
+      </section>
+      <section class="about" id="soundtracks" aria-labelledby="soundtracks-title">
+        <h2 id="soundtracks-title">{t("想听游戏原声？","Looking for the soundtracks?")}</h2>
+        <div>
+          <p>{t("原声专辑可以去音乐平台听。想让音乐随天气和对局变化，可以用 IGMP 播放器。","Listen to the albums on music services. Use IGMP for music that changes with the weather or a simulated match.")}</p>
+          <p><strong>{t("Minecraft Java 版","Minecraft Java Edition")}</strong><br>
+          <a href="{MINECRAFT_ALBUM}" rel="noreferrer">{t("C418《Volume Alpha》· Bandcamp","C418 · Volume Alpha on Bandcamp")}</a><br>
+          {t("选择 Minecraft，阅读资源说明，确认有权使用后点「同意并播放」。播放器先用已有音频，联网时按需从官方服务器补齐。","Read the resource notice and choose Agree and play if you have permission. IGMP uses local files first and can fetch missing tracks from the official server.")}</p>
+          <p><strong>{t("云顶之弈 S10 · 强音争霸","TFT Set 10 · Remix Rumble")}</strong><br>
+          <a href="{SET10_ALBUM}" rel="noreferrer">{t("《REMIX RUMBLE》· Apple Music","REMIX RUMBLE on Apple Music")}</a><br>
+          {t("默认使用原创合成分轨。要听游戏分轨，需导入你有权使用的文件，不能直接导入在线专辑。","The app starts with original synth parts. To use game audio, supply individual stems you have permission to use. An album stream cannot be imported as stems.")} <a href="{APP_REPO}/blob/main/docs/S10使用与验证.md#本地分轨">{t("分轨导入方法","Stem import guide (Chinese)")}</a></p>
+          <p>{t("应用目前需要","The app currently requires a ")}<a href="{APP_REPO}#在源码工作区运行">{t("从源码构建","source build")}</a>{t("，暂无公开安装包。专辑由外部平台提供，能否播放取决于地区和账号。"," and has no public installer. Album availability depends on your region and account.")}</p>
+          <p>{t("各音源有自己的使用条款，打开网页不会替你同意。本站只用七段原创示例展示氛围，不下载或播放游戏录音。","You choose whether to accept each audio provider’s terms. This site only plays seven original demos. It never downloads or plays game recordings.")}</p>
+          <a href="#listen" class="listen-link">{t("返回试听","Back to previews")}</a>
+        </div>
       </section>
       <section class="about" id="about">
         <h2>{t("关于 IGMP","About IGMP")}</h2>
         <div>
         <p>{t("IGMP（Immersive Game Music Player）是一款免费的独立播放器。Windows 和 Android 仍在测试，暂未提供安装包。","IGMP stands for Immersive Game Music Player. The free Windows and Android prototypes are in testing. Installers are not yet available.")} <a href="{APP_REPO}">{t("查看应用源码与构建说明","View the app source and build instructions")}</a> · GPL-3.0-only</p>
-        <p>{t("首页提供七段原创循环试听。应用会实时调度音乐与环境声。若所选声景有资源说明，请先阅读，只使用有权播放的音频。本站不提供游戏录音。","The seven loops above are original previews. The app schedules music and ambient sounds in real time. Read any notice for the soundscape you choose and only use audio you have the right to play. This site hosts no game recordings.")}</p>
+        <p>{t("应用会实时调度音乐与环境声。请阅读所选声景的资源说明，只使用有权播放的音频。","The app schedules music and ambient sounds in real time. Read any notice for your selected soundscape and only use audio you have the right to play.")}</p>
         <details><summary>{t("舞台模式使用哪些数据？","What data does the stage use?")}</summary>
         <p>{t("原型参考对局录像整理了时间、阵容与商店事件，用这些编码序列在本地模拟变化。它不含原视频或玩家档案，不连接游戏客户端，不调用 Riot API，也不提供实战建议。内置试听由合成器生成，可另行使用获授权的本地分轨。","The prototype uses coded timing, lineup and shop events derived from observations of recorded matches. The simulation runs locally without the source videos or player profiles. It does not connect to the game client, use Riot APIs or offer gameplay advice. The demo uses synthesized music and can also play authorized local stems.")}</p></details>
         <details><summary>{t("应用需要联网吗？","Does the app need an internet connection?")}</summary>

@@ -9,6 +9,10 @@ from urllib.parse import urljoin, urlparse
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1] / 'docs'
+ALBUMS = {
+    "https://c418.bandcamp.com/album/minecraft-volume-alpha",
+    "https://music.apple.com/us/album/remix-rumble-original-soundtrack-from-teamfight-tactics/1834244806",
+}
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -88,6 +92,15 @@ def check_guide(page, path):
     if path.startswith("privacy"):
         network = page.locator("#text").inner_text()
     else:
+        notice = "Original demo · No game audio" if en else "原创示例，非游戏原声"
+        assert page.locator("#demo-note").text_content() == notice
+        assert page.locator("#play").get_attribute("aria-describedby") == "demo-note"
+        assert page.locator("#list .list-head small").text_content() == notice
+        assert set(page.locator("#soundtracks a[rel=noreferrer]").evaluate_all(
+            "els=>els.map(a=>a.href)")) == ALBUMS
+        guide = page.locator("#soundtracks").inner_text()
+        for term in (("terms", "source build", "stems") if en else ("使用条款", "从源码构建", "分轨")):
+            assert term in guide, (path, term)
         steps = page.locator("#tft ol").inner_text()
         for label in (("Local library", "Soundscapes", "Play", "Next match") if en else
                       ("本机声景库", "更换声景", "播放", "下一局")):
@@ -101,6 +114,23 @@ def check_guide(page, path):
     assert promise in network and "--offline" in network, path
 
 
+def check_scene_links(page, base):
+    # A shared link selects a preview. Only pressing Play may fetch audio.
+    for path, value, expected in [
+        ("", "rain", "rain"),
+        ("en.html", "remix", "remix"),
+        ("", "../other", "lake"),
+    ]:
+        page.goto(urljoin(base, path + "?scene=" + value))
+        row = page.locator('.row[aria-pressed="true"]')
+        assert row.get_attribute("data-scene") == expected, (path, value)
+        assert page.locator("#song").text_content() == row.locator("b").text_content()
+        assert page.locator("#audio").get_attribute("src") == f"media/{expected}.mp3"
+        assert page.evaluate("audio.paused && audio.currentTime === 0")
+        page.wait_for_function("""key => document.querySelector('.art picture:last-child img')
+            .currentSrc.endsWith('/'+key+'.webp')""", arg=expected)
+
+
 def check(browser, base):
     page = browser.new_page(reduced_motion="reduce", viewport={"width": 1366, "height": 768})
     page.set_default_timeout(45000 if base.startswith("https:") else 12000)
@@ -109,6 +139,7 @@ def check(browser, base):
     page.on("request", lambda r: urls.add(r.url))
     page.on("response", lambda r: errors.append((r.url, r.status)) if r.status >= 400 else None)
     page.on("pageerror", lambda e: errors.append(str(e)))
+    check_scene_links(page, base)
     for path in ["privacy.html", "terms.html", "privacy-en.html", "terms-en.html", "en.html", ""]:
         page.goto(urljoin(base, path))
         page.evaluate("document.fonts.ready")
@@ -120,7 +151,7 @@ def check(browser, base):
         check_guide(page, path)
         for link in page.locator("a").evaluate_all("els=>els.map(e=>e.href)"):
             if not link.startswith(base):
-                assert link.startswith("https://github.com/Ann5t") or link.startswith("https://docs.github.com/"), link
+                assert link in ALBUMS or link.startswith(("https://github.com/Ann5t", "https://docs.github.com/")), link
                 continue
             local = link.removeprefix(base).split("#")[0] or "index.html"
             assert (ROOT/local).is_file(), link
@@ -130,6 +161,14 @@ def check(browser, base):
         for w,h in [(320,568),(390,844),(740,360),(900,1200),(1280,720),(1440,900)]:
             page.set_viewport_size({"width":w,"height":h})
             assert page.evaluate("document.body.scrollWidth <= innerWidth"), (path,w,h)
+            if path in ("", "en.html"):
+                page.evaluate("window.scrollTo(0, 0)")
+                for item in ("#play", "#demo-note", ".source-note a"):
+                    assert page.locator(item).evaluate("""el => {
+                        const r = el.getBoundingClientRect();
+                        return r.width && r.height && r.top >= 0 && r.bottom <= innerHeight
+                            && el.contains(document.elementFromPoint(r.x+r.width/2, r.y+r.height/2));
+                    }"""), (item, path, w, h)
     assert not [x for x in urls if ".mp3" in x], "audio must be requested only on interaction"
     page.evaluate("window.scrollTo(0, 0)")
     assert page.locator("#audio").evaluate("a=>a.paused")
@@ -173,6 +212,14 @@ def check(browser, base):
     page.wait_for_selector("#listen.quiet",state="detached")
     page.locator("#full").click()
     page.wait_for_selector("#full.on",state="detached")
+    page.locator("#full").click()
+    page.wait_for_selector("#full.on")
+    page.locator(".source-note a").click()
+    page.wait_for_selector("#full.on",state="detached")
+    page.wait_for_url("**#soundtracks")
+    assert page.locator("#soundtracks-title").evaluate("e=>e.getBoundingClientRect().top < innerHeight")
+    page.locator('#soundtracks a[href="#listen"]').click()
+    page.wait_for_url("**#listen")
     page.locator("[data-demo=rain]").click()
     page.wait_for_function("audio.currentSrc.endsWith('/rain.mp3') && !audio.paused && audio.currentTime>0")
     page.locator("[data-demo=remix]").click()
@@ -185,6 +232,11 @@ def check(browser, base):
     mobile.set_default_timeout(45000 if base.startswith("https:") else 12000)
     mobile.on("pageerror",lambda e: errors.append(str(e)))
     mobile.goto(urljoin(base,"en.html"))
+    mobile.tap(".source-note a")
+    mobile.wait_for_url("**#soundtracks")
+    mobile.tap('#soundtracks a[href="#listen"]')
+    mobile.wait_for_url("**#listen")
+    assert mobile.evaluate("audio.paused && audio.currentTime === 0")
     mobile.tap("#open-list")
     mobile.tap('[data-scene="rain"].row')
     mobile.wait_for_function("audio.currentTime>.05 && !audio.paused && document.querySelector('.art picture:last-child img').currentSrc.endsWith('rain-tall.webp')")
@@ -198,7 +250,7 @@ def check(browser, base):
     mobile.tap("#mute")
     assert mobile.evaluate("audio.muted")
     assert not errors, errors
-    print("Touch controls, portrait/landscape art direction and rotation OK.",flush=True)
+    print("Demo labels, soundtrack links, touch controls and rotation OK.",flush=True)
     mobile.close()
 
 

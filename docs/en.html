@@ -6,14 +6,14 @@
 <meta name="theme-color" content="#161715">
 <meta name="referrer" content="no-referrer">
 <title>IGMP · Immersive Game Music Player</title>
-<meta name="description" content="IGMP is an ambient music player for work and rest. Listen to original soundscapes and explore the Windows and Android prototype.">
+<meta name="description" content="IGMP adapts music to weather and simulated matches. Try seven original demos, then find the Minecraft and TFT Set 10 soundtrack albums and learn how the player works.">
 <link rel="alternate" hreflang="zh-CN" href="https://ann5t.github.io/igmp-site/">
 <link rel="alternate" hreflang="en" href="https://ann5t.github.io/igmp-site/en.html">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="media/lake.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css">
 <meta property="og:title" content="IGMP · Immersive Game Music Player">
-<meta property="og:description" content="IGMP is an ambient music player for work and rest. Listen to original soundscapes and explore the Windows and Android prototype.">
+<meta property="og:description" content="IGMP adapts music to weather and simulated matches. Try seven original demos, then find the Minecraft and TFT Set 10 soundtrack albums and learn how the player works.">
 <meta property="og:image" content="https://ann5t.github.io/igmp-site/media/lake.webp">
 <script src="player.js" defer></script>
 </head>
@@ -33,7 +33,7 @@
           </div>
           <div class="transport js">
             <button id="prev" type="button" aria-label="Previous scene" title="Previous scene" ><svg class="icon i-back" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2h2v12H2zM12 2h2v12h-2v-2h-2v-2H8V9H6V7h2V6h2V4h2z"/></svg></button>
-            <button id="play" type="button" aria-label="Play preview" title="Play preview" ><svg class="icon i-play" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1h2v1h2v2h3v2h3v1h2v2h-2v1h-3v2H7v2H5v1H3z"/></svg><svg class="icon i-pause" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button>
+            <button id="play" type="button" aria-label="Play preview" title="Play preview" aria-describedby="demo-note"><svg class="icon i-play" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1h2v1h2v2h3v2h3v1h2v2h-2v1h-3v2H7v2H5v1H3z"/></svg><svg class="icon i-pause" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button>
             <button id="next" type="button" aria-label="Next scene" title="Next scene" ><svg class="icon i-next" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12 2h2v12h-2zM2 2h2v2h2v2h2v1h2v2H8v1H6v2H4v2H2z"/></svg></button>
           </div>
           <div class="options js">
@@ -42,13 +42,17 @@
             <button id="full" type="button" aria-label="Enter fullscreen" title="Enter fullscreen" ><svg class="icon i-expand" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 1h5v2H3v3H1zM10 1h5v5h-2V3h-3zM1 10h2v3h3v2H1zM13 10h2v5h-5v-2h3z"/></svg><svg class="icon i-shrink" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 1h2v5H1V4h3zM10 1h2v3h3v2h-5zM1 10h5v5H4v-3H1zM10 10h5v2h-3v3h-2z"/></svg></button>
           </div>
         </div>
+        <div class="source-note">
+          <span id="demo-note">Original demo · No game audio</span>
+          <a href="#soundtracks">Soundtracks</a>
+        </div>
         <div class="scrub js"><time id="time">0:00</time><input id="position" type="range" min="0" max="48" step=".1" value="0" aria-label="Seek"><time id="length">0:48</time></div>
         <p id="message" role="status"></p>
-        <audio id="audio" preload="none" src="media/lake.mp3" controls loop></audio>
+        <audio id="audio" aria-describedby="demo-note" preload="none" src="media/lake.mp3" controls loop></audio>
       </div>
       <a class="reveal" href="#guide" aria-label="Scroll to the guide"><svg class="icon i-down" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 5h2v2h2v2h2v2h2V9h2V7h2V5h2v2h-2v2h-2v2H9v2H7v-2H5V9H3V7H1z"/></svg></a>
       <dialog id="list" aria-labelledby="list-name">
-        <div class="list-head"><h2 id="list-name">Soundscapes</h2>
+        <div class="list-head"><div><h2 id="list-name">Soundscapes</h2><small>Original demo · No game audio</small></div>
         <button id="close" type="button" aria-label="Close" title="Close" ><svg class="icon i-close" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2h2v2h2v2h4V4h2V2h2v2h-2v2h-2v4h2v2h2v2h-2v-2h-2v-2H6v2H4v2H2v-2h2v-2h2V6H4V4H2z"/></svg></button></div>
         <div class="tracks"><button class="row" type="button" data-scene="lake" aria-pressed="true">
         <img loading="lazy" width="82" height="46" src="media/lake-thumb.webp" alt="">
@@ -72,7 +76,7 @@
         <img loading="lazy" width="82" height="46" src="media/remix-thumb.webp" alt="">
         <span><b lang="en">Neon Stage</b><small>Lead, chords and drums</small></span>
         <span class="duration">0:36</span><svg class="icon i-remix" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 5h2v7H1zM5 1h2v14H5zM9 4h2v9H9zM13 7h2v3h-2z"/></svg></button></div>
-        <p>Choose a scene to loop an original audio preview.</p>
+        <p>Choose a scene to loop it.</p>
       </dialog>
     </section>
     <main id="guide" class="wrap">
@@ -81,7 +85,7 @@
           <h1>Press play and get back to your day.</h1>
           <p>You switch away from a game to get some work done. The water keeps moving. A while later, the music comes back. That quiet stretch of time inspired IGMP.</p>
           <p>In the app’s Local library, tap Play next to Minecraft Java. The first time you use this soundscape, read the notice and select Agree and play if you have permission to use the audio. Daylight, weather and nearby wildlife change over time. Between tracks, the rain and the river keep you company.</p>
-          <a href="#listen" class="listen-link" data-demo="rain"><svg class="icon i-rain" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M5 1h6v2h2v2h2v4H1V5h2V3h2zM3 10h2v3H3zM7 12h2v4H7zM11 10h2v3h-2z"/></svg>Listen to Soft Rain</a>
+          <a href="#listen" class="listen-link" data-demo="rain"><svg class="icon i-rain" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M5 1h6v2h2v2h2v4H1V5h2V3h2zM3 10h2v3H3zM7 12h2v4H7zM11 10h2v3h-2z"/></svg>Play the Soft Rain demo</a>
         </div>
         <figure><img width="740" height="360" loading="lazy" src="media/player.webp" alt="Landscape player with a track title, volume, pause and settings controls"></figure>
       </section>
@@ -94,15 +98,30 @@
             <li>Tap Play next to TFT Set 10 · Remix Rumble to hear the opening theme.</li>
             <li>Tap the artwork to reveal the controls. Choose Next match in Settings to start a fresh mix.</li>
           </ol>
-          <a href="#listen" class="listen-link" data-demo="remix"><svg class="icon i-remix" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 5h2v7H1zM5 1h2v14H5zM9 4h2v9H9zM13 7h2v3h-2z"/></svg>Listen to Neon Stage</a>
+          <a href="#listen" class="listen-link" data-demo="remix"><svg class="icon i-remix" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 5h2v7H1zM5 1h2v14H5zM9 4h2v9H9zM13 7h2v3h-2z"/></svg>Play the Neon Stage demo</a>
         </div>
         <figure><img width="390" height="844" loading="lazy" alt="Local library with a Play button next to TFT Set 10" src="media/library-en.png"><img width="390" height="844" loading="lazy" alt="Stage playback with all three musical parts" src="media/stage-player.webp"></figure>
+      </section>
+      <section class="about" id="soundtracks" aria-labelledby="soundtracks-title">
+        <h2 id="soundtracks-title">Looking for the soundtracks?</h2>
+        <div>
+          <p>Listen to the albums on music services. Use IGMP for music that changes with the weather or a simulated match.</p>
+          <p><strong>Minecraft Java Edition</strong><br>
+          <a href="https://c418.bandcamp.com/album/minecraft-volume-alpha" rel="noreferrer">C418 · Volume Alpha on Bandcamp</a><br>
+          Read the resource notice and choose Agree and play if you have permission. IGMP uses local files first and can fetch missing tracks from the official server.</p>
+          <p><strong>TFT Set 10 · Remix Rumble</strong><br>
+          <a href="https://music.apple.com/us/album/remix-rumble-original-soundtrack-from-teamfight-tactics/1834244806" rel="noreferrer">REMIX RUMBLE on Apple Music</a><br>
+          The app starts with original synth parts. To use game audio, supply individual stems you have permission to use. An album stream cannot be imported as stems. <a href="https://github.com/Ann5t/IGMP/blob/main/docs/S10使用与验证.md#本地分轨">Stem import guide (Chinese)</a></p>
+          <p>The app currently requires a <a href="https://github.com/Ann5t/IGMP#在源码工作区运行">source build</a> and has no public installer. Album availability depends on your region and account.</p>
+          <p>You choose whether to accept each audio provider’s terms. This site only plays seven original demos. It never downloads or plays game recordings.</p>
+          <a href="#listen" class="listen-link">Back to previews</a>
+        </div>
       </section>
       <section class="about" id="about">
         <h2>About IGMP</h2>
         <div>
         <p>IGMP stands for Immersive Game Music Player. The free Windows and Android prototypes are in testing. Installers are not yet available. <a href="https://github.com/Ann5t/IGMP">View the app source and build instructions</a> · GPL-3.0-only</p>
-        <p>The seven loops above are original previews. The app schedules music and ambient sounds in real time. Read any notice for the soundscape you choose and only use audio you have the right to play. This site hosts no game recordings.</p>
+        <p>The app schedules music and ambient sounds in real time. Read any notice for your selected soundscape and only use audio you have the right to play.</p>
         <details><summary>What data does the stage use?</summary>
         <p>The prototype uses coded timing, lineup and shop events derived from observations of recorded matches. The simulation runs locally without the source videos or player profiles. It does not connect to the game client, use Riot APIs or offer gameplay advice. The demo uses synthesized music and can also play authorized local stems.</p></details>
         <details><summary>Does the app need an internet connection?</summary>

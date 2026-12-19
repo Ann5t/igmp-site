@@ -243,6 +243,14 @@
     label(full, on ? tr("退出全屏", "Exit fullscreen") : tr("全屏", "Enter fullscreen"));
   }
   document.addEventListener("fullscreenchange", updateFull);
+  hero.querySelector('a[href="#soundtracks"]').onclick = async event => {
+    if (document.fullscreenElement !== hero && !hero.classList.contains("immersed")) return;
+    event.preventDefault();
+    if (document.fullscreenElement === hero) await document.exitFullscreen();
+    hero.classList.remove("immersed");
+    updateFull();
+    location.hash = "soundtracks";
+  };
   full.onclick = async () => {
     if (document.fullscreenElement === hero) return document.exitFullscreen();
     if (!hero.classList.contains("immersed") && document.fullscreenEnabled) {
@@ -264,5 +272,8 @@
   });
   timer(0);
   audio.controls = false;
+  // Only accept names from the page's own list. A link never starts playback.
+  const initial = new URLSearchParams(location.search).get("scene");
+  if (initial) choose(rows.findIndex(row => row.dataset.scene === initial));
   document.documentElement.classList.add("ready");
 })();

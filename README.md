@@ -1,24 +1,35 @@
-# IGMP · Immersive Game Music Player
+<p align="center">
+  <img src="artwork/igmp.svg" width="400" alt="耳机里的落日湖畔，两侧是橙紫色的声波">
+</p>
 
-[中文官网](https://ann5t.github.io/igmp-site/) · [English](https://ann5t.github.io/igmp-site/en.html) · [Set 10 walkthrough](https://ann5t.github.io/igmp-site/en.html#tft)
+<h1 align="center">IGMP · 试听站</h1>
 
-IGMP is a background audio player for work and rest. The Windows and Android prototypes are in testing. This repository contains the website, seven original listening previews, the guide and product policies. The [app source and build instructions](https://github.com/Ann5t/IGMP) are available under GPL-3.0-only. There is no public installer yet.
+<p align="center">
+  <strong>七段原创示例，非游戏原声。</strong>
+</p>
 
-## Listening
+<p align="center">
+  <a href="https://ann5t.github.io/igmp-site/">打开试听站</a> · <a href="https://ann5t.github.io/igmp-site/en.html">Listen in English</a>
+</p>
 
-Press play to loop the selected sample. Open Scenes to move from the lakeside to a new time of day, rainy weather or the stage. Previous and next preserve the current playback state. In fullscreen the controls recede while you listen. Move the pointer or tap the artwork to bring them back. The website does not request game audio or require a player account.
+[![IGMP 网页播放器。落日映在湖面，中央的播放键可开始试听 Golden Hour](artwork/preview.jpg)](https://ann5t.github.io/igmp-site/)
 
-## Site maintenance
+免安装，免登录。按播放键循环试听，点「声景」换曲。全屏时轻触画面或移动鼠标可唤回控件。
 
-GitHub Pages serves `main` → `/docs`. HTML is pre-rendered and works from a project path. CSS, fonts, imagery, scripts and audio are served locally. Edit the text in `tools/build.py`, run `python tools/build.py` with Python 3.10 or later, and include the regenerated pages in the same commit.
+- **白天**　[清晨初光](https://ann5t.github.io/igmp-site/?scene=dawn) · [午后晴空](https://ann5t.github.io/igmp-site/?scene=noon)
+- **入夜**　[落日湖畔](https://ann5t.github.io/igmp-site/?scene=lake) · [松林月夜](https://ann5t.github.io/igmp-site/?scene=night)
+- **雨天**　[山间细雨](https://ann5t.github.io/igmp-site/?scene=rain) · [雷雨将至](https://ann5t.github.io/igmp-site/?scene=storm)
+- **舞台**　[霓虹舞台](https://ann5t.github.io/igmp-site/?scene=remix)
 
-For an interactive local preview, use a server that supports byte ranges for MP3 seeking. The following test starts its own range-capable server.
+## 试听与播放器
 
-```sh
-uv run --with playwright playwright install chromium
-uv run --with playwright python tools/check.py
-uv run --with playwright python tools/check.py --url https://ann5t.github.io/igmp-site/
-```
+想听游戏音乐，可以先看 [Minecraft 和云顶 S10 原声指南](https://ann5t.github.io/igmp-site/#soundtracks)。打开网页不会替你同意各音源的使用条款，试听站不请求游戏录音。
+
+网页循环播放固定片段。想听音乐随天气或对局阵容变化，可以从源码构建 [IGMP 播放器](https://github.com/Ann5t/IGMP)。[声景库](https://github.com/Ann5t/IGMP-Soundscapes) 提供两款游戏的模拟规则。目前没有公开安装包。
+
+**English** · [Play a preview](https://ann5t.github.io/igmp-site/en.html) or [explore Set 10](https://ann5t.github.io/igmp-site/en.html#tft). Choose **Scenes** to switch loops. All seven loops are original demos. [Find the game soundtracks](https://ann5t.github.io/igmp-site/en.html#soundtracks). The desktop and Android prototypes simulate changes over time and are available as source code.
+
+[维护网站 / Site maintenance](CONTRIBUTING.md) · [Privacy](https://ann5t.github.io/igmp-site/privacy-en.html) · [Terms](https://ann5t.github.io/igmp-site/terms-en.html)
 
 ## Rights and contact
 

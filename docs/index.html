@@ -6,14 +6,14 @@
 <meta name="theme-color" content="#161715">
 <meta name="referrer" content="no-referrer">
 <title>IGMP · 沉浸式游戏音乐播放器</title>
-<meta name="description" content="IGMP 是一款为工作和休息设计的游戏氛围音乐播放器。试听湖畔、雨夜和舞台的原创片段，了解 Windows 与 Android 原型。">
+<meta name="description" content="IGMP 让音乐随天气和对局变化。网页提供七段原创示例，非游戏原声。查看 Minecraft 和云顶之弈 S10 的原声专辑与播放器使用方法。">
 <link rel="alternate" hreflang="zh-CN" href="https://ann5t.github.io/igmp-site/">
 <link rel="alternate" hreflang="en" href="https://ann5t.github.io/igmp-site/en.html">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="media/lake.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css">
 <meta property="og:title" content="IGMP · 沉浸式游戏音乐播放器">
-<meta property="og:description" content="IGMP 是一款为工作和休息设计的游戏氛围音乐播放器。试听湖畔、雨夜和舞台的原创片段，了解 Windows 与 Android 原型。">
+<meta property="og:description" content="IGMP 让音乐随天气和对局变化。网页提供七段原创示例，非游戏原声。查看 Minecraft 和云顶之弈 S10 的原声专辑与播放器使用方法。">
 <meta property="og:image" content="https://ann5t.github.io/igmp-site/media/lake.webp">
 <script src="player.js" defer></script>
 </head>
@@ -33,7 +33,7 @@
           </div>
           <div class="transport js">
             <button id="prev" type="button" aria-label="上一段" title="上一段" ><svg class="icon i-back" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2h2v12H2zM12 2h2v12h-2v-2h-2v-2H8V9H6V7h2V6h2V4h2z"/></svg></button>
-            <button id="play" type="button" aria-label="播放试听" title="播放试听" ><svg class="icon i-play" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1h2v1h2v2h3v2h3v1h2v2h-2v1h-3v2H7v2H5v1H3z"/></svg><svg class="icon i-pause" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button>
+            <button id="play" type="button" aria-label="播放试听" title="播放试听" aria-describedby="demo-note"><svg class="icon i-play" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1h2v1h2v2h3v2h3v1h2v2h-2v1h-3v2H7v2H5v1H3z"/></svg><svg class="icon i-pause" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button>
             <button id="next" type="button" aria-label="下一段" title="下一段" ><svg class="icon i-next" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12 2h2v12h-2zM2 2h2v2h2v2h2v1h2v2H8v1H6v2H4v2H2z"/></svg></button>
           </div>
           <div class="options js">
@@ -42,13 +42,17 @@
             <button id="full" type="button" aria-label="全屏" title="全屏" ><svg class="icon i-expand" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 1h5v2H3v3H1zM10 1h5v5h-2V3h-3zM1 10h2v3h3v2H1zM13 10h2v5h-5v-2h3z"/></svg><svg class="icon i-shrink" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 1h2v5H1V4h3zM10 1h2v3h3v2h-5zM1 10h5v5H4v-3H1zM10 10h5v2h-3v3h-2z"/></svg></button>
           </div>
         </div>
+        <div class="source-note">
+          <span id="demo-note">原创示例，非游戏原声</span>
+          <a href="#soundtracks">原声在哪听？</a>
+        </div>
         <div class="scrub js"><time id="time">0:00</time><input id="position" type="range" min="0" max="48" step=".1" value="0" aria-label="播放进度"><time id="length">0:48</time></div>
         <p id="message" role="status"></p>
-        <audio id="audio" preload="none" src="media/lake.mp3" controls loop></audio>
+        <audio id="audio" aria-describedby="demo-note" preload="none" src="media/lake.mp3" controls loop></audio>
       </div>
       <a class="reveal" href="#guide" aria-label="向下查看使用指南"><svg class="icon i-down" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 5h2v2h2v2h2v2h2V9h2V7h2V5h2v2h-2v2h-2v2H9v2H7v-2H5V9H3V7H1z"/></svg></a>
       <dialog id="list" aria-labelledby="list-name">
-        <div class="list-head"><h2 id="list-name">声景试听</h2>
+        <div class="list-head"><div><h2 id="list-name">声景试听</h2><small>原创示例，非游戏原声</small></div>
         <button id="close" type="button" aria-label="关闭" title="关闭" ><svg class="icon i-close" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2h2v2h2v2h4V4h2V2h2v2h-2v2h-2v4h2v2h2v2h-2v-2h-2v-2H6v2H4v2H2v-2h2v-2h2V6H4V4H2z"/></svg></button></div>
         <div class="tracks"><button class="row" type="button" data-scene="lake" aria-pressed="true">
         <img loading="lazy" width="82" height="46" src="media/lake-thumb.webp" alt="">
@@ -72,7 +76,7 @@
         <img loading="lazy" width="82" height="46" src="media/remix-thumb.webp" alt="">
         <span><b lang="en">Neon Stage</b><small>霓虹舞台 · 旋律、和声与鼓点</small></span>
         <span class="duration">0:36</span><svg class="icon i-remix" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 5h2v7H1zM5 1h2v14H5zM9 4h2v9H9zM13 7h2v3h-2z"/></svg></button></div>
-        <p>本站仅播放原创试听片段，选中后循环播放。</p>
+        <p>选择一段，循环播放。</p>
       </dialog>
     </section>
     <main id="guide" class="wrap">
@@ -81,7 +85,7 @@
           <h1>按下播放，回到手头的事。</h1>
           <p>切出游戏去工作，耳边还留着湖水和风声。过了一阵，音乐才轻轻响起。IGMP 想留住的就是这段时间。</p>
           <p>在应用的「本机声景库」里，点「Minecraft Java 版」旁的「播放」。首次使用这个声景时，请阅读资源说明，确认有权使用相关音频后点「同意并播放」。昼夜、天气和周围的生物会慢慢变化。两首曲子之间，雨声和流水还在继续。</p>
-          <a href="#listen" class="listen-link" data-demo="rain"><svg class="icon i-rain" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M5 1h6v2h2v2h2v4H1V5h2V3h2zM3 10h2v3H3zM7 12h2v4H7zM11 10h2v3h-2z"/></svg>试听山间细雨</a>
+          <a href="#listen" class="listen-link" data-demo="rain"><svg class="icon i-rain" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M5 1h6v2h2v2h2v4H1V5h2V3h2zM3 10h2v3H3zM7 12h2v4H7zM11 10h2v3h-2z"/></svg>试听原创示例《山间细雨》</a>
         </div>
         <figure><img width="740" height="360" loading="lazy" src="media/player.webp" alt="播放器横屏界面，左下角显示曲目，中间是音量、暂停和设置"></figure>
       </section>
@@ -94,15 +98,30 @@
             <li>点「云顶之弈 S10 · 强音争霸」旁的「播放」。</li>
             <li>轻触画面唤出控件。点「设置 → 下一局」换一组搭配。</li>
           </ol>
-          <a href="#listen" class="listen-link" data-demo="remix"><svg class="icon i-remix" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 5h2v7H1zM5 1h2v14H5zM9 4h2v9H9zM13 7h2v3h-2z"/></svg>试听霓虹舞台</a>
+          <a href="#listen" class="listen-link" data-demo="remix"><svg class="icon i-remix" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 5h2v7H1zM5 1h2v14H5zM9 4h2v9H9zM13 7h2v3h-2z"/></svg>试听原创示例《霓虹舞台》</a>
         </div>
         <figure><img width="390" height="844" loading="lazy" alt="本机声景库中，云顶之弈 S10 右侧有播放按钮" src="media/library-zh.png"><img width="390" height="844" loading="lazy" alt="竖屏舞台播放界面" src="media/stage-player.webp"></figure>
+      </section>
+      <section class="about" id="soundtracks" aria-labelledby="soundtracks-title">
+        <h2 id="soundtracks-title">想听游戏原声？</h2>
+        <div>
+          <p>原声专辑可以去音乐平台听。想让音乐随天气和对局变化，可以用 IGMP 播放器。</p>
+          <p><strong>Minecraft Java 版</strong><br>
+          <a href="https://c418.bandcamp.com/album/minecraft-volume-alpha" rel="noreferrer">C418《Volume Alpha》· Bandcamp</a><br>
+          选择 Minecraft，阅读资源说明，确认有权使用后点「同意并播放」。播放器先用已有音频，联网时按需从官方服务器补齐。</p>
+          <p><strong>云顶之弈 S10 · 强音争霸</strong><br>
+          <a href="https://music.apple.com/us/album/remix-rumble-original-soundtrack-from-teamfight-tactics/1834244806" rel="noreferrer">《REMIX RUMBLE》· Apple Music</a><br>
+          默认使用原创合成分轨。要听游戏分轨，需导入你有权使用的文件，不能直接导入在线专辑。 <a href="https://github.com/Ann5t/IGMP/blob/main/docs/S10使用与验证.md#本地分轨">分轨导入方法</a></p>
+          <p>应用目前需要<a href="https://github.com/Ann5t/IGMP#在源码工作区运行">从源码构建</a>，暂无公开安装包。专辑由外部平台提供，能否播放取决于地区和账号。</p>
+          <p>各音源有自己的使用条款，打开网页不会替你同意。本站只用七段原创示例展示氛围，不下载或播放游戏录音。</p>
+          <a href="#listen" class="listen-link">返回试听</a>
+        </div>
       </section>
       <section class="about" id="about">
         <h2>关于 IGMP</h2>
         <div>
         <p>IGMP（Immersive Game Music Player）是一款免费的独立播放器。Windows 和 Android 仍在测试，暂未提供安装包。 <a href="https://github.com/Ann5t/IGMP">查看应用源码与构建说明</a> · GPL-3.0-only</p>
-        <p>首页提供七段原创循环试听。应用会实时调度音乐与环境声。若所选声景有资源说明，请先阅读，只使用有权播放的音频。本站不提供游戏录音。</p>
+        <p>应用会实时调度音乐与环境声。请阅读所选声景的资源说明，只使用有权播放的音频。</p>
         <details><summary>舞台模式使用哪些数据？</summary>
         <p>原型参考对局录像整理了时间、阵容与商店事件，用这些编码序列在本地模拟变化。它不含原视频或玩家档案，不连接游戏客户端，不调用 Riot API，也不提供实战建议。内置试听由合成器生成，可另行使用获授权的本地分轨。</p></details>
         <details><summary>应用需要联网吗？</summary>
