@@ -99,8 +99,20 @@ def check_guide(page, path):
         assert set(page.locator("#soundtracks a[rel=noreferrer]").evaluate_all(
             "els=>els.map(a=>a.href)")) == ALBUMS
         guide = page.locator("#soundtracks").inner_text()
-        for term in (("terms", "source build", "stems") if en else ("使用条款", "从源码构建", "分轨")):
+        for term in (("terms", "Build from source", "stems") if en else ("使用条款", "从源码构建", "分轨")):
             assert term in guide, (path, term)
+        release = "https://github.com/Ann5t/IGMP/releases"
+        label = page.locator("#download .edition").inner_text().split(" · ")[-1]
+        number = label.split("-preview.")[0]
+        assert number != label
+        files = {f"{release}/download/v{label}/IGMP-{number}-{suffix}" for suffix in (
+            "Android.apk", "Windows-x64-Setup.exe", "Windows-x64.zip",
+            "Linux-amd64.deb", "Linux-x86_64.tar.gz")}
+        assert {a.get_attribute("href") for a in page.locator("#download .package").all()} == files
+        assert {a.get_attribute("href") for a in page.locator("#download .release-info a").all()} == {
+            f"{release}/tag/v{label}", f"{release}/download/v{label}/SHA256SUMS.txt"}
+        assert page.locator(".mast .get-app").get_attribute("href") == "#download"
+        assert ("No game recordings" if en else "不含游戏录音") in page.locator("#download").inner_text()
         steps = page.locator("#tft ol").inner_text()
         for label in (("Local library", "Soundscapes", "Play", "Next match") if en else
                       ("本机声景库", "更换声景", "播放", "下一局")):
@@ -163,7 +175,9 @@ def check(browser, base):
             assert page.evaluate("document.body.scrollWidth <= innerWidth"), (path,w,h)
             if path in ("", "en.html"):
                 page.evaluate("window.scrollTo(0, 0)")
-                for item in ("#play", "#demo-note", ".source-note a"):
+                for link in page.locator("#download .package").all():
+                    assert link.is_visible() and link.bounding_box()["height"] >= 44
+                for item in ("#play", "#demo-note", ".source-note a", ".get-app"):
                     assert page.locator(item).evaluate("""el => {
                         const r = el.getBoundingClientRect();
                         return r.width && r.height && r.top >= 0 && r.bottom <= innerHeight

@@ -24,7 +24,7 @@
       <div class="art" aria-hidden="true"><picture><source media="(max-aspect-ratio: 6/5)" srcset="media/lake-tall.webp"><img src="media/lake.webp" alt="" fetchpriority="high"></picture></div>
       <header class="mast">
         <div class="identity"><a class="brand" href="#listen" aria-label="IGMP"><img src="icon.svg" width="36" height="36" alt="">IGMP</a><span>Immersive Game Music Player</span></div>
-        <nav aria-label="Main"><button type="button" class="scenes js" id="open-list" aria-haspopup="dialog" aria-controls="list"><svg class="icon i-grid" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg>Scenes</button><a href="#guide">Guide</a><a href="#about">About</a><a href="index.html" class="lang" lang="zh-CN" hreflang="zh-CN" aria-label="切换中文">中文</a></nav></header>
+        <nav aria-label="Main"><button type="button" class="scenes js" id="open-list" aria-haspopup="dialog" aria-controls="list"><svg class="icon i-grid" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg>Scenes</button><a href="#guide">Guide</a><a href="#about">About</a><a class="get-app" href="#download"><svg class="icon i-download" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M7 1h2v7h2V6h2v3h-2v2H9v2H7v-2H5V9H3V6h2v2h2zM1 11h2v3h10v-3h2v5H1z"/></svg>Download</a><a href="index.html" class="lang" lang="zh-CN" hreflang="zh-CN" aria-label="切换中文">中文</a></nav></header>
       <div class="hud">
         <div class="deck">
           <div class="track" aria-live="polite" aria-atomic="true">
@@ -112,15 +112,37 @@
           <p><strong>TFT Set 10 · Remix Rumble</strong><br>
           <a href="https://music.apple.com/us/album/remix-rumble-original-soundtrack-from-teamfight-tactics/1834244806" rel="noreferrer">REMIX RUMBLE on Apple Music</a><br>
           The app starts with original synth parts. To use game audio, supply individual stems you have permission to use. An album stream cannot be imported as stems. <a href="https://github.com/Ann5t/IGMP/blob/main/docs/S10使用与验证.md#本地分轨">Stem import guide (Chinese)</a></p>
-          <p>The app currently requires a <a href="https://github.com/Ann5t/IGMP#在源码工作区运行">source build</a> and has no public installer. Album availability depends on your region and account.</p>
+          <p><a href="#download">Download IGMP</a> · <a href="https://github.com/Ann5t/IGMP#在源码工作区运行">Build from source</a></p>
+          <p>Album availability depends on your region and account.</p>
           <p>You choose whether to accept each audio provider’s terms. This site only plays seven original demos. It never downloads or plays game recordings.</p>
           <a href="#listen" class="listen-link">Back to previews</a>
+        </div>
+      </section>
+      <section class="about" id="download" aria-labelledby="download-title">
+        <div class="release-intro">
+          <h2 id="download-title">Download IGMP</h2>
+          <p class="edition">Preview · 0.1.21-preview.1</p>
+          <p>Open Local library and press Play. No game recordings are bundled. Minecraft asks you to review its resource notice. Set 10 starts with original synth parts.</p>
+        </div>
+        <div>
+          <div class="platform"><div><h3>Android</h3><small>8.0+ · ARM64 / x86_64</small></div>
+            <a href="https://github.com/Ann5t/IGMP/releases/download/v0.1.21-preview.1/IGMP-0.1.21-Android.apk" class="package" aria-label="Download Android · APK · 85.6 MiB"><svg class="icon i-download" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M7 1h2v7h2V6h2v3h-2v2H9v2H7v-2H5V9H3V6h2v2h2zM1 11h2v3h10v-3h2v5H1z"/></svg><span>APK</span><small>85.6 MiB</small></a>
+          </div>
+          <div class="platform"><div><h3>Windows</h3><small>10+ · x64</small></div>
+            <a href="https://github.com/Ann5t/IGMP/releases/download/v0.1.21-preview.1/IGMP-0.1.21-Windows-x64-Setup.exe" class="package" aria-label="Download Windows · Setup · 71.6 MiB"><svg class="icon i-download" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M7 1h2v7h2V6h2v3h-2v2H9v2H7v-2H5V9H3V6h2v2h2zM1 11h2v3h10v-3h2v5H1z"/></svg><span>Setup</span><small>71.6 MiB</small></a>
+            <a href="https://github.com/Ann5t/IGMP/releases/download/v0.1.21-preview.1/IGMP-0.1.21-Windows-x64.zip" class="package" aria-label="Download Windows · Portable ZIP · 73.7 MiB"><svg class="icon i-download" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M7 1h2v7h2V6h2v3h-2v2H9v2H7v-2H5V9H3V6h2v2h2zM1 11h2v3h10v-3h2v5H1z"/></svg><span>Portable ZIP</span><small>73.7 MiB</small></a>
+          </div>
+          <div class="platform"><div><h3>Linux</h3><small>x86_64 · glibc 2.35+</small></div>
+            <a href="https://github.com/Ann5t/IGMP/releases/download/v0.1.21-preview.1/IGMP-0.1.21-Linux-amd64.deb" class="package" aria-label="Download Linux · DEB · 70.2 MiB"><svg class="icon i-download" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M7 1h2v7h2V6h2v3h-2v2H9v2H7v-2H5V9H3V6h2v2h2zM1 11h2v3h10v-3h2v5H1z"/></svg><span>DEB</span><small>70.2 MiB</small></a>
+            <a href="https://github.com/Ann5t/IGMP/releases/download/v0.1.21-preview.1/IGMP-0.1.21-Linux-x86_64.tar.gz" class="package" aria-label="Download Linux · tar.gz · 76.5 MiB"><svg class="icon i-download" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M7 1h2v7h2V6h2v3h-2v2H9v2H7v-2H5V9H3V6h2v2h2zM1 11h2v3h10v-3h2v5H1z"/></svg><span>tar.gz</span><small>76.5 MiB</small></a>
+          </div>
+          <p class="release-info">Files are hosted on GitHub. The Windows build is unsigned. <a href="https://github.com/Ann5t/IGMP/releases/tag/v0.1.21-preview.1">Release notes and source</a> · <a href="https://github.com/Ann5t/IGMP/releases/download/v0.1.21-preview.1/SHA256SUMS.txt">SHA-256</a></p>
         </div>
       </section>
       <section class="about" id="about">
         <h2>About IGMP</h2>
         <div>
-        <p>IGMP stands for Immersive Game Music Player. The free Windows and Android prototypes are in testing. Installers are not yet available. <a href="https://github.com/Ann5t/IGMP">View the app source and build instructions</a> · GPL-3.0-only</p>
+        <p>IGMP stands for Immersive Game Music Player. The free preview runs on Android, Windows and Linux. <a href="https://github.com/Ann5t/IGMP">View the app source and build instructions</a> · GPL-3.0-only</p>
         <p>The app schedules music and ambient sounds in real time. Read any notice for your selected soundscape and only use audio you have the right to play.</p>
         <details><summary>What data does the stage use?</summary>
         <p>The prototype uses coded timing, lineup and shop events derived from observations of recorded matches. The simulation runs locally without the source videos or player profiles. It does not connect to the game client, use Riot APIs or offer gameplay advice. The demo uses synthesized music and can also play authorized local stems.</p></details>

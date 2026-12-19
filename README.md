@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://ann5t.github.io/igmp-site/">打开试听站</a> · <a href="https://ann5t.github.io/igmp-site/en.html">Listen in English</a>
+  <a href="https://ann5t.github.io/igmp-site/#download"><strong>下载预览版</strong></a> · <a href="https://ann5t.github.io/igmp-site/">在线试听</a> · <a href="https://ann5t.github.io/igmp-site/en.html">English</a>
 </p>
 
 [![IGMP 网页播放器。落日映在湖面，中央的播放键可开始试听 Golden Hour](artwork/preview.jpg)](https://ann5t.github.io/igmp-site/)
@@ -25,9 +25,9 @@
 
 想听游戏音乐，可以先看 [Minecraft 和云顶 S10 原声指南](https://ann5t.github.io/igmp-site/#soundtracks)。打开网页不会替你同意各音源的使用条款，试听站不请求游戏录音。
 
-网页循环播放固定片段。想听音乐随天气或对局阵容变化，可以从源码构建 [IGMP 播放器](https://github.com/Ann5t/IGMP)。[声景库](https://github.com/Ann5t/IGMP-Soundscapes) 提供两款游戏的模拟规则。目前没有公开安装包。
+网页循环播放固定片段。想听音乐随天气或对局变化，可以[下载 Android、Windows 或 Linux 预览版](https://ann5t.github.io/igmp-site/#download)。安装包附带两套[声景规则](https://github.com/Ann5t/IGMP-Soundscapes)，不含游戏录音。也可以[从源码构建](https://github.com/Ann5t/IGMP)。
 
-**English** · [Play a preview](https://ann5t.github.io/igmp-site/en.html) or [explore Set 10](https://ann5t.github.io/igmp-site/en.html#tft). Choose **Scenes** to switch loops. All seven loops are original demos. [Find the game soundtracks](https://ann5t.github.io/igmp-site/en.html#soundtracks). The desktop and Android prototypes simulate changes over time and are available as source code.
+**English** · [Play a preview](https://ann5t.github.io/igmp-site/en.html) or [explore Set 10](https://ann5t.github.io/igmp-site/en.html#tft). Choose **Scenes** to switch loops. All seven loops are original demos. [Find the game soundtracks](https://ann5t.github.io/igmp-site/en.html#soundtracks). [Download the Android, Windows or Linux preview](https://ann5t.github.io/igmp-site/en.html#download) for music that changes with the scene. No game recordings are bundled.
 
 [维护网站 / Site maintenance](CONTRIBUTING.md) · [Privacy](https://ann5t.github.io/igmp-site/privacy-en.html) · [Terms](https://ann5t.github.io/igmp-site/terms-en.html)
 

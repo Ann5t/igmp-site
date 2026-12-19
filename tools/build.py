@@ -5,6 +5,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1] / 'docs'
 REPO = 'https://github.com/Ann5t/igmp-site'
 APP_REPO = 'https://github.com/Ann5t/IGMP'
+PREVIEW = '0.1.21-preview.1'
+RELEASE = f'{APP_REPO}/releases/tag/v{PREVIEW}'
+DOWNLOAD = f'{APP_REPO}/releases/download/v{PREVIEW}'
+PACKAGE = f"IGMP-{PREVIEW.split('-')[0]}"
 MINECRAFT_ALBUM = 'https://c418.bandcamp.com/album/minecraft-volume-alpha'
 SET10_ALBUM = 'https://music.apple.com/us/album/remix-rumble-original-soundtrack-from-teamfight-tactics/1834244806'
 SITE = 'https://ann5t.github.io/igmp-site/'
@@ -19,6 +23,7 @@ SCENES = [
     ('remix','Neon Stage','霓虹舞台','旋律、和声与鼓点','Lead, chords and drums'),
 ]
 PATHS = {
+    'download':'M7 1h2v7h2V6h2v3h-2v2H9v2H7v-2H5V9H3V6h2v2h2zM1 11h2v3h10v-3h2v5H1z',
     'grid':'M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z',
     'back':'M2 2h2v12H2zM12 2h2v12h-2v-2h-2v-2H8V9H6V7h2V6h2V4h2z',
     'next':'M12 2h2v12h-2zM2 2h2v2h2v2h2v1h2v2H8v1H6v2H4v2H2z',
@@ -57,6 +62,7 @@ def build(en):
         other=t('en.html','index.html') if not p else f'{p}{other_suffix}.html'
         brand=f'<a class="brand" href="{home if p else "#listen"}" aria-label="IGMP"><img src="icon.svg" width="36" height="36" alt="">IGMP</a>'
         sections=f'<a href="{home if p else ""}#guide">{t("使用指南","Guide")}</a><a href="{home if p else ""}#about">{t("关于项目","About")}</a>'
+        sections+=f'<a class="get-app" href="{home if p else ""}#download">{icon("download")}{t("下载","Download")}</a>'
         menu='' if p else f'<button type="button" class="scenes js" id="open-list" aria-haspopup="dialog" aria-controls="list">{icon("grid")}{t("声景","Scenes")}</button>'
         return f"""<header class="mast">
         <div class="identity">{brand}<span>{t('沉浸式游戏音乐播放器',GROUP)}</span></div>
@@ -147,6 +153,10 @@ def build(en):
       </dialog>
     </section>"""
     desc=t('IGMP 让音乐随天气和对局变化。网页提供七段原创示例，非游戏原声。查看 Minecraft 和云顶之弈 S10 的原声专辑与播放器使用方法。','IGMP adapts music to weather and simulated matches. Try seven original demos, then find the Minecraft and TFT Set 10 soundtrack albums and learn how the player works.')
+    def package_link(suffix, label, platform, size):
+        return (f'<a href="{DOWNLOAD}/{PACKAGE}-{suffix}" class="package" '
+                f'aria-label="{t("下载","Download")} {platform} · {label} · {size} MiB">'
+                f'{icon("download")}<span>{label}</span><small>{size} MiB</small></a>')
     guide=f"""
     <main id="guide" class="wrap">
       <section class="chapter lake">
@@ -181,15 +191,37 @@ def build(en):
           <p><strong>{t("云顶之弈 S10 · 强音争霸","TFT Set 10 · Remix Rumble")}</strong><br>
           <a href="{SET10_ALBUM}" rel="noreferrer">{t("《REMIX RUMBLE》· Apple Music","REMIX RUMBLE on Apple Music")}</a><br>
           {t("默认使用原创合成分轨。要听游戏分轨，需导入你有权使用的文件，不能直接导入在线专辑。","The app starts with original synth parts. To use game audio, supply individual stems you have permission to use. An album stream cannot be imported as stems.")} <a href="{APP_REPO}/blob/main/docs/S10使用与验证.md#本地分轨">{t("分轨导入方法","Stem import guide (Chinese)")}</a></p>
-          <p>{t("应用目前需要","The app currently requires a ")}<a href="{APP_REPO}#在源码工作区运行">{t("从源码构建","source build")}</a>{t("，暂无公开安装包。专辑由外部平台提供，能否播放取决于地区和账号。"," and has no public installer. Album availability depends on your region and account.")}</p>
+          <p><a href="#download">{t("下载播放器","Download IGMP")}</a> · <a href="{APP_REPO}#在源码工作区运行">{t("从源码构建","Build from source")}</a></p>
+          <p>{t("专辑由外部平台提供，能否播放取决于地区和账号。","Album availability depends on your region and account.")}</p>
           <p>{t("各音源有自己的使用条款，打开网页不会替你同意。本站只用七段原创示例展示氛围，不下载或播放游戏录音。","You choose whether to accept each audio provider’s terms. This site only plays seven original demos. It never downloads or plays game recordings.")}</p>
           <a href="#listen" class="listen-link">{t("返回试听","Back to previews")}</a>
+        </div>
+      </section>
+      <section class="about" id="download" aria-labelledby="download-title">
+        <div class="release-intro">
+          <h2 id="download-title">{t("下载 IGMP","Download IGMP")}</h2>
+          <p class="edition">{t("预览版","Preview")} · {PREVIEW}</p>
+          <p>{t("安装后，在「本机声景库」点播放。安装包不含游戏录音。Minecraft 首次使用需确认资源说明，S10 默认播放原创合成分轨。","Open Local library and press Play. No game recordings are bundled. Minecraft asks you to review its resource notice. Set 10 starts with original synth parts.")}</p>
+        </div>
+        <div>
+          <div class="platform"><div><h3>Android</h3><small>8.0+ · ARM64 / x86_64</small></div>
+            {package_link("Android.apk","APK","Android","85.6")}
+          </div>
+          <div class="platform"><div><h3>Windows</h3><small>10+ · x64</small></div>
+            {package_link("Windows-x64-Setup.exe",t("安装程序","Setup"),"Windows","71.6")}
+            {package_link("Windows-x64.zip",t("便携 ZIP","Portable ZIP"),"Windows","73.7")}
+          </div>
+          <div class="platform"><div><h3>Linux</h3><small>x86_64 · glibc 2.35+</small></div>
+            {package_link("Linux-amd64.deb","DEB","Linux","70.2")}
+            {package_link("Linux-x86_64.tar.gz","tar.gz","Linux","76.5")}
+          </div>
+          <p class="release-info">{t("文件由 GitHub 提供。Windows 版未签名。","Files are hosted on GitHub. The Windows build is unsigned.")} <a href="{RELEASE}">{t("版本说明与源码","Release notes and source")}</a> · <a href="{DOWNLOAD}/SHA256SUMS.txt">SHA-256</a></p>
         </div>
       </section>
       <section class="about" id="about">
         <h2>{t("关于 IGMP","About IGMP")}</h2>
         <div>
-        <p>{t("IGMP（Immersive Game Music Player）是一款免费的独立播放器。Windows 和 Android 仍在测试，暂未提供安装包。","IGMP stands for Immersive Game Music Player. The free Windows and Android prototypes are in testing. Installers are not yet available.")} <a href="{APP_REPO}">{t("查看应用源码与构建说明","View the app source and build instructions")}</a> · GPL-3.0-only</p>
+        <p>{t("IGMP（Immersive Game Music Player）是一款免费的独立播放器。可在 Android、Windows 和 Linux 上使用。","IGMP stands for Immersive Game Music Player. The free preview runs on Android, Windows and Linux.")} <a href="{APP_REPO}">{t("查看应用源码与构建说明","View the app source and build instructions")}</a> · GPL-3.0-only</p>
         <p>{t("应用会实时调度音乐与环境声。请阅读所选声景的资源说明，只使用有权播放的音频。","The app schedules music and ambient sounds in real time. Read any notice for your selected soundscape and only use audio you have the right to play.")}</p>
         <details><summary>{t("舞台模式使用哪些数据？","What data does the stage use?")}</summary>
         <p>{t("原型参考对局录像整理了时间、阵容与商店事件，用这些编码序列在本地模拟变化。它不含原视频或玩家档案，不连接游戏客户端，不调用 Riot API，也不提供实战建议。内置试听由合成器生成，可另行使用获授权的本地分轨。","The prototype uses coded timing, lineup and shop events derived from observations of recorded matches. The simulation runs locally without the source videos or player profiles. It does not connect to the game client, use Riot APIs or offer gameplay advice. The demo uses synthesized music and can also play authorized local stems.")}</p></details>
@@ -207,16 +239,16 @@ def policies(en,nav,page,filename,t):
         ('privacy',t('隐私政策','Privacy Policy'),[
          (t('官网试听','Website previews'),t('本站不要求登录，不设置分析或广告追踪。试听文件、字体与图片均从本站加载。播放器状态只保留在当前页面内，浏览器可能缓存静态资源。','No login is required. We do not use analytics or advertising trackers. This site serves its own audio, fonts and images. Player state lasts for the current page only. Your browser may cache static files.')),
          ('GitHub Pages',t('GitHub Pages 托管本站。为保障安全，GitHub 会记录访问者的 IP 地址。打开外部链接后，对方网站的隐私政策适用。','GitHub Pages hosts this site. GitHub logs visitor IP addresses for security. External links are covered by the destination site’s privacy policy.')+' <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">'+t('GitHub 隐私声明','GitHub Privacy Statement')+'</a>'),
-         (t('应用原型','App prototype'),t('应用无需账号。本机保存播放偏好、模拟状态、资源缓存和诊断记录，包括本地安装与会话标识、事件时间、资源编号和错误状态。诊断记录用于排查播放问题，会跨会话留存，不会自动上传。请勿在公开反馈中附上个人信息或完整日志。','The app requires no account. Preferences, simulation state, cached audio and diagnostics stay on the device. For troubleshooting, logs retain local installation and session identifiers, event times, resource identifiers and errors across sessions. The app does not automatically upload diagnostics. Please keep personal details and full logs out of public reports.')),
+         (t('应用预览版','App preview'),t('应用无需账号。本机保存播放偏好、模拟状态、资源缓存和诊断记录，包括本地安装与会话标识、事件时间、资源编号和错误状态。诊断记录用于排查播放问题，会跨会话留存，不会自动上传。请勿在公开反馈中附上个人信息或完整日志。','The app requires no account. Preferences, simulation state, cached audio and diagnostics stay on the device. For troubleshooting, logs retain local installation and session identifiers, event times, resource identifiers and errors across sessions. The app does not automatically upload diagnostics. Please keep personal details and full logs out of public reports.')),
          (t('联网与清理','Network access and deletion'),t('只听 S10 不会请求 Minecraft 音频。选择 Minecraft 并同意该声景的资源说明后，应用可在联网时向官方资源服务器请求缺少的音频。服务端会收到 IP 地址和所请求的资源标识。桌面版可用 --offline 关闭下载。清除应用数据会移除保存在其中的偏好、记录和缓存。操作前请备份自行放入的音频。','If you only play Set 10, the app never requests Minecraft audio. Once you choose Minecraft and accept its notice, the app can request missing audio from the official resource servers. Those servers receive your IP address and requested asset identifiers. On desktop, --offline disables these requests. Clearing app data removes local preferences, logs and caches from that storage. Back up any audio you have placed there first.'))]),
         ('terms',t('使用条款','Terms of Use'),[
-         (t('试听与测试','Preview access'),t('此站展示 IGMP 的开发原型，提供原创片段供个人试听。测试版本的功能和可用性可能变化。当前没有公开安装包。','This site presents the IGMP prototype and offers original excerpts for personal listening. Features and availability may change during testing. There is currently no public installer.')),
+         (t('试听与测试','Preview access'),t('本站提供原创片段供个人试听，并链接到 GitHub 上的应用预览版。预览版的功能和可用性可能变化，安装包不含游戏录音。','This site offers original demos for personal listening and links to preview builds on GitHub. Features and availability may change. The packages contain no game recordings.')),
          (t('音频与权利','Audio and rights'),t('仅使用你有权使用的录音和分轨。使用本产品不会赋予你获取、再分发或改编第三方内容的权利。相关录音、游戏名称和商标属于各自权利人。','Use only recordings and stems you have permission to use. This product does not grant rights to acquire, redistribute or adapt third-party content. Recordings, game names and trademarks belong to their respective owners.')),
          (t('代码许可','Code license'),t('本站自有代码采用 GPL-3.0-only。该许可不涵盖独立的插画、试听录音、商标或游戏素材。应用源码与本站源码分开管理。','The original website code is licensed under GPL-3.0-only. This license does not cover the separate illustrations, audio previews, trademarks or game assets. The app and website source are maintained separately.')+f' <a href="{REPO}/blob/main/LICENSE">GPL-3.0-only</a>'),
          (t('独立项目','Independent project'),t('IGMP 由 Ann5t 独立开发。产品未获 Mojang、Microsoft 或 Riot Games 赞助、认可或背书。舞台模式只用于听音乐，不提供对局分析、操作建议或赛事服务。','Ann5t develops IGMP independently. Mojang, Microsoft and Riot Games do not sponsor or endorse it. The stage is for listening only. It provides no match analysis, gameplay advice or tournament services.'))])
     ):
         article=''.join(f'<section><h2>{heading}</h2><p>{text}</p></section>' for heading,text in sections)
-        day = 19 if name == 'privacy' else 18
+        day = 19
         updated = t(f'更新于 2026 年 12 月 {day} 日', f'Updated December {day}, 2026')
         page(name,title+' · IGMP',title+' · '+GROUP,nav(name)+f'<main id="text" class="policy wrap"><h1>{title}</h1><p>{updated}</p>{article}<a class="listen-link" href="{filename("")}">{t("返回试听","Back to listening")}</a></main>')
 

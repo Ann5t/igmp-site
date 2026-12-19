@@ -55,6 +55,8 @@ nav { gap: clamp(22px, 2.8vw, 46px); font-size: 15px; font-weight: 600 }
 nav a, nav button { min-height: 44px; text-decoration: none }
 .scenes { gap: 9px }
 .scenes svg { width: 16px; height: 16px }
+.get-app { gap: 8px; color: var(--light, var(--accent)) }
+.get-app svg, .package svg { width: 16px; height: 16px }
 nav .lang { min-width: 44px; justify-content: center; margin-right: -9px; position: relative }
 nav .lang::before { content: ""; position: absolute; left: -12px; height: 16px; width: 1px; background: #f6ead080 }
 .hero {
@@ -185,6 +187,25 @@ dialog p { font-size: 13px; padding: 16px 22px; color: var(--muted) }
 #soundtracks strong { color: var(--ink) }
 #soundtracks a { color: var(--accent) }
 #soundtracks p a:not([rel]) { display: inline-block }
+#download { align-items: start; border-bottom: 1px solid var(--hair) }
+#download .edition { color: var(--accent); font-size: 15px; margin: 10px 0 0 }
+#download .release-intro p:last-child { margin: 16px 0 0; text-wrap: pretty }
+.platform {
+  display: grid; grid-template-columns: minmax(155px, 1.35fr) 1fr 1fr;
+  align-items: center; column-gap: 10px; padding-block: 17px; border-bottom: 1px solid var(--hair);
+}
+.platform:first-child { padding-top: 0 }
+.platform h3 { font-size: 20px; margin: 0; font-weight: 600 }
+.platform small { color: var(--muted); font-size: 14px }
+.package {
+  display: grid; grid-template-columns: 16px auto; gap: 0 10px; align-items: center;
+  color: var(--accent); padding-block: 6px; width: fit-content; font-size: 16px;
+  line-height: 1.5; font-weight: 600; text-decoration: none;
+}
+.package small { grid-column: 2; font-weight: 400; font-size: 13px }
+.package:hover span, .package:focus-visible span { text-decoration: underline; text-underline-offset: 4px }
+#download .release-info { font-size: 14px; margin-top: 20px }
+.release-info a { color: var(--ink); display: inline-block }
 .about details { border-top: 1px solid var(--hair) }
 .about details p { margin-bottom: 1em }
 summary { cursor: pointer; font-weight: 600; padding-block: 17px }
@@ -233,7 +254,8 @@ footer p+p { margin-top: 7px }
   .policy { padding-block: 50px }
 }
 @media (max-width:620px) {
-  .front .mast a[href="#about"] { display: none }
+  .mast a[href$="#about"], .front .mast a[href="#guide"] { display: none }
+  .get-app { gap: 6px }
   .scenes { gap: 6px }
   .brand { font-size: 24px }
   .row { gap: 12px; padding: 12px 16px }
@@ -241,6 +263,13 @@ footer p+p { margin-top: 7px }
   .row small { font-size: 11px }
   .links strong { width: 100% }
   .links { gap: 8px 16px }
+}
+@media (max-width:520px) {
+  .platform { grid-template-columns: 1fr 1fr; row-gap: 6px; padding-block: 13px }
+  .platform > div { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px }
+  .platform h3 { font-size: 18px }
+  .platform small { font-size: 13px }
+  .package { padding-block: 4px; font-size: 15px }
 }
 @media (max-width:400px) {
   .source-note { font-size: 13px; column-gap: 10px }
@@ -254,7 +283,7 @@ footer p+p { margin-top: 7px }
 @media (max-width:355px) {
   .brand { font-size: 20px; gap: 5px }
   .brand img { width: 22px; height: 22px }
-  .scenes svg { display: none }
+  .scenes svg, .get-app svg { display: none }
   .mast nav { gap: 10px }
   .lang::before { display: none }
 }
