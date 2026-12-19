@@ -22,7 +22,9 @@ uv run --with playwright python tools/check.py --url https://ann5t.github.io/igm
 
 ## Rights and contact
 
-Original site code and the IGMP Lake title font are provided under [GPL-3.0-only](LICENSE). The illustrations, screenshots, independent recordings and trademarks are separate from the code license. The website hosts no game recordings. Use the public contact address on [Ann5t’s profile](https://github.com/Ann5t) for questions about permissions.
+Original site code and the IGMP Lake title font are provided under [GPL-3.0-only](LICENSE). The illustrations, screenshots, independent recordings and trademarks are separate from the code license. The website hosts no game recordings.
+
+For feedback or questions about permissions, use [IGMP Issues](https://github.com/Ann5t/IGMP/issues). Reports are public. Leave out personal information and full logs.
 
 Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
 

@@ -78,6 +78,29 @@ def check_recovery(browser, base):
     page.close()
 
 
+def check_guide(page, path):
+    """Catch outdated player steps even when all the links still work."""
+    en = "en" in path
+    feedback = page.locator('footer a[href="https://github.com/Ann5t/IGMP/issues"]')
+    assert feedback.count() == 1 and feedback.is_visible(), (path, "missing feedback link")
+    if path.startswith("terms"):
+        return
+    if path.startswith("privacy"):
+        network = page.locator("#text").inner_text()
+    else:
+        steps = page.locator("#tft ol").inner_text()
+        for label in (("Local library", "Soundscapes", "Play", "Next match") if en else
+                      ("本机声景库", "更换声景", "播放", "下一局")):
+            assert label in steps, (path, label)
+        shot = page.locator("#tft figure img").first
+        assert shot.get_attribute("src") == f"media/library-{'en' if en else 'zh'}.png"
+        shot.scroll_into_view_if_needed()
+        assert shot.evaluate("async img => { await img.decode(); return img.naturalWidth === 390 && img.naturalHeight === 844 }")
+        network = page.locator("#about details").last.text_content()
+    promise = "never requests Minecraft audio" if en else "不会请求 Minecraft 音频"
+    assert promise in network and "--offline" in network, path
+
+
 def check(browser, base):
     page = browser.new_page(reduced_motion="reduce", viewport={"width": 1366, "height": 768})
     page.set_default_timeout(45000 if base.startswith("https:") else 12000)
@@ -94,6 +117,7 @@ def check(browser, base):
         if path in ("", "en.html"):
             assert page.locator('#about a[href="https://github.com/Ann5t/IGMP"]').count() == 1
         assert page.locator("html").get_attribute("lang") == ("en" if "en" in path else "zh-CN")
+        check_guide(page, path)
         for link in page.locator("a").evaluate_all("els=>els.map(e=>e.href)"):
             if not link.startswith(base):
                 assert link.startswith("https://github.com/Ann5t") or link.startswith("https://docs.github.com/"), link
@@ -107,6 +131,7 @@ def check(browser, base):
             page.set_viewport_size({"width":w,"height":h})
             assert page.evaluate("document.body.scrollWidth <= innerWidth"), (path,w,h)
     assert not [x for x in urls if ".mp3" in x], "audio must be requested only on interaction"
+    page.evaluate("window.scrollTo(0, 0)")
     assert page.locator("#audio").evaluate("a=>a.paused")
     print("Both languages, six routes and six viewport sizes OK. No autoplay or speculative audio.",flush=True)
     page.locator("#play").click()

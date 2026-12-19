@@ -80,7 +80,7 @@
         <div class="text">
           <h1>按下播放，回到手头的事。</h1>
           <p>切出游戏去工作，耳边还留着湖水和风声。过了一阵，音乐才轻轻响起。IGMP 想留住的就是这段时间。</p>
-          <p>在应用里，阅读首次资源说明，选择 Minecraft 声景并点播放。昼夜、天气和周围的生物会慢慢变化。两首曲子之间，雨声和流水还在继续。</p>
+          <p>在应用的「本机声景库」里，点「Minecraft Java 版」旁的「播放」。首次使用这个声景时，请阅读资源说明，确认有权使用相关音频后点「同意并播放」。昼夜、天气和周围的生物会慢慢变化。两首曲子之间，雨声和流水还在继续。</p>
           <a href="#listen" class="listen-link" data-demo="rain"><svg class="icon i-rain" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M5 1h6v2h2v2h2v4H1V5h2V3h2zM3 10h2v3H3zM7 12h2v4H7zM11 10h2v3h-2z"/></svg>试听山间细雨</a>
         </div>
         <figure><img width="740" height="360" loading="lazy" src="media/player.webp" alt="播放器横屏界面，左下角显示曲目，中间是音量、暂停和设置"></figure>
@@ -90,23 +90,23 @@
           <h2>换一局，换一种节奏。</h2>
           <p>舞台的灵感来自《云顶之弈》S10 强音争霸。一次模拟对局会改变旋律、和声与鼓点的组合。你只管听。</p>
           <ol>
-            <li>打开设置，选择「云顶之弈 S10」。</li>
-            <li>点「切换并播放」，再点「完成」。</li>
-            <li>轻触画面唤出控件。想换一组搭配，就在设置里选「下一局」。</li>
+            <li>首次打开应用就能看到「本机声景库」。正在听其他声景时，点「设置 → 更换声景」。</li>
+            <li>点「云顶之弈 S10 · 强音争霸」旁的「播放」。</li>
+            <li>轻触画面唤出控件。点「设置 → 下一局」换一组搭配。</li>
           </ol>
           <a href="#listen" class="listen-link" data-demo="remix"><svg class="icon i-remix" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 5h2v7H1zM5 1h2v14H5zM9 4h2v9H9zM13 7h2v3h-2z"/></svg>试听霓虹舞台</a>
         </div>
-        <figure><img width="390" height="844" loading="lazy" alt="S10 设置和切换按钮" src="media/zh-s10.webp"><img width="390" height="844" loading="lazy" alt="竖屏舞台播放界面" src="media/stage-player.webp"></figure>
+        <figure><img width="390" height="844" loading="lazy" alt="本机声景库中，云顶之弈 S10 右侧有播放按钮" src="media/library-zh.png"><img width="390" height="844" loading="lazy" alt="竖屏舞台播放界面" src="media/stage-player.webp"></figure>
       </section>
       <section class="about" id="about">
         <h2>关于 IGMP</h2>
         <div>
         <p>IGMP（Immersive Game Music Player）是一款免费的独立播放器。Windows 和 Android 仍在测试，暂未提供安装包。 <a href="https://github.com/Ann5t/IGMP">查看应用源码与构建说明</a> · GPL-3.0-only</p>
-        <p>首页提供七段原创循环试听。应用会实时调度音乐与环境声。首次使用请先阅读资源说明，只使用有权播放的音频。本站不提供游戏录音。</p>
+        <p>首页提供七段原创循环试听。应用会实时调度音乐与环境声。若所选声景有资源说明，请先阅读，只使用有权播放的音频。本站不提供游戏录音。</p>
         <details><summary>舞台模式使用哪些数据？</summary>
         <p>原型参考对局录像整理了时间、阵容与商店事件，用这些编码序列在本地模拟变化。它不含原视频或玩家档案，不连接游戏客户端，不调用 Riot API，也不提供实战建议。内置试听由合成器生成，可另行使用获授权的本地分轨。</p></details>
         <details><summary>应用需要联网吗？</summary>
-        <p>舞台模式本身可离线运行。当前原型首次确认后可能先检查 Minecraft 版本并下载缺少的音频，即使之后切换到舞台。桌面版可以加 --offline 启动。</p></details>
+        <p>只听 S10 可以离线播放。它使用随附的原创合成分轨，不会请求 Minecraft 音频。选择 Minecraft 并同意该声景的资源说明后，应用才会在联网时按需下载缺少的音频。桌面版可加 --offline 启动，关闭下载。</p></details>
         </div>
       </section>
     </main>
@@ -114,7 +114,7 @@
         <div class="links"><strong>IGMP</strong><a href="privacy.html">隐私政策</a>
         <a href="terms.html">使用条款</a><a href="https://github.com/Ann5t/igmp-site">网站源码</a>
         <a class="return" href="#top" aria-label="回到顶部"><svg class="icon i-up" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 11h2V9h2V7h2V5h2v2h2v2h2v2h2V9h-2V7h-2V5H9V3H7v2H5v2H3v2H1z"/></svg></a></div>
-        <p>由 <a href="https://github.com/Ann5t">Ann5t</a> 独立开发。联系开发者请查看 GitHub 个人资料中的公开邮箱。</p>
+        <p>由 <a href="https://github.com/Ann5t">Ann5t</a> 独立开发。<a href="https://github.com/Ann5t/IGMP/issues">在 GitHub 反馈问题</a>。内容公开，请勿附上个人信息或完整日志。</p>
         <p lang="en">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
         <p lang="en">IGMP isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
         </footer>
