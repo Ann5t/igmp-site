@@ -3,6 +3,7 @@ from argparse import ArgumentParser
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import json
 import re
 from threading import Thread
 from urllib.parse import urljoin, urlparse
@@ -82,7 +83,54 @@ def check_recovery(browser, base):
     page.close()
 
 
-def check_guide(page, path):
+def check_downloads(page, en, published):
+    """Check the destination of each visible action, even when two links trade places."""
+    release = "https://github.com/Ann5t/IGMP/releases"
+    section = page.locator("#download")
+    label = section.locator(".edition").inner_text().split(" · ")[-1]
+    assert re.fullmatch(r"\d+\.\d+\.\d+-preview\.\d+", label), label
+    download = f"{release}/download/v{label}"
+    package = f"{download}/IGMP-{label.split('-')[0]}-"
+    info = {
+        "Release notes" if en else "版本说明": f"{release}/tag/v{label}",
+        "Source bundle" if en else "配套源码": package + "Source.zip",
+        "SHA-256": download + "/SHA256SUMS.txt",
+    }
+    refs = section.locator(".release-info a").all()
+    assert len(refs) == len(info)
+    assert all(a.is_visible() for a in refs), label
+    assert {a.inner_text(): a.get_attribute("href") for a in refs} == info, label
+    targets = {
+        ("Android", "APK"): "Android.apk",
+        ("Windows", "Setup" if en else "安装程序"): "Windows-x64-Setup.exe",
+        ("Windows", "Portable ZIP" if en else "便携 ZIP"): "Windows-x64.zip",
+        ("Linux", "DEB"): "Linux-amd64.deb",
+        ("Linux", "tar.gz"): "Linux-x86_64.tar.gz",
+    }
+    assert section.locator(".package").count() == len(targets)
+    assert section.locator(".platform a.package[href]").count() == len(targets)
+    if published is not None:
+        assert published["isDraft"] is False and published["tagName"] == f"v{label}", label
+        sizes = {a["url"]: a["size"] for a in published["assets"]}
+        for url in (package + "Source.zip", download + "/SHA256SUMS.txt"):
+            assert sizes.get(url, 0) > 0, url
+    verb = "Download" if en else "下载"
+    for row in section.locator(".platform").all():
+        platform = row.locator("h3").inner_text()
+        for link in row.locator(".package").all():
+            name = link.locator("span").inner_text()
+            key = (platform, name)
+            assert key in targets, key
+            url = package + targets.pop(key)
+            assert link.get_attribute("href") == url, (key, url)
+            size = link.locator("small").inner_text()
+            assert link.get_attribute("aria-label") == f"{verb} {platform} · {name} · {size}", key
+            if published is not None:
+                assert sizes.get(url, 0) > 0 and size == f"{sizes[url] / 2**20:.1f} MiB", (key, size)
+    assert not targets, targets
+
+
+def check_guide(page, path, published):
     """Catch outdated player steps even when all the links still work."""
     en = "en" in path
     feedback = page.locator('footer a[href="https://github.com/Ann5t/IGMP/issues"]')
@@ -101,16 +149,10 @@ def check_guide(page, path):
         guide = page.locator("#soundtracks").inner_text()
         for term in (("terms", "Build from source", "stems") if en else ("使用条款", "从源码构建", "分轨")):
             assert term in guide, (path, term)
-        release = "https://github.com/Ann5t/IGMP/releases"
-        label = page.locator("#download .edition").inner_text().split(" · ")[-1]
-        number = label.split("-preview.")[0]
-        assert number != label
-        files = {f"{release}/download/v{label}/IGMP-{number}-{suffix}" for suffix in (
-            "Android.apk", "Windows-x64-Setup.exe", "Windows-x64.zip",
-            "Linux-amd64.deb", "Linux-x86_64.tar.gz")}
-        assert {a.get_attribute("href") for a in page.locator("#download .package").all()} == files
-        assert {a.get_attribute("href") for a in page.locator("#download .release-info a").all()} == {
-            f"{release}/tag/v{label}", f"{release}/download/v{label}/SHA256SUMS.txt"}
+        check_downloads(page, en, published)
+        assert ("Ambience only" if en else "仅漫游") in page.locator(".lake").inner_text()
+        assert ("eight players" if en else "八名玩家") in page.locator("#tft").inner_text()
+        assert ("Confirm and play" if en else "确认并播放") in page.locator("#download").inner_text()
         assert page.locator(".mast .get-app").get_attribute("href") == "#download"
         assert ("No game recordings" if en else "不含游戏录音") in page.locator("#download").inner_text()
         steps = page.locator("#tft ol").inner_text()
@@ -143,7 +185,7 @@ def check_scene_links(page, base):
             .currentSrc.endsWith('/'+key+'.webp')""", arg=expected)
 
 
-def check(browser, base):
+def check(browser, base, published):
     page = browser.new_page(reduced_motion="reduce", viewport={"width": 1366, "height": 768})
     page.set_default_timeout(45000 if base.startswith("https:") else 12000)
     errors = []
@@ -160,7 +202,7 @@ def check(browser, base):
         if path in ("", "en.html"):
             assert page.locator('#about a[href="https://github.com/Ann5t/IGMP"]').count() == 1
         assert page.locator("html").get_attribute("lang") == ("en" if "en" in path else "zh-CN")
-        check_guide(page, path)
+        check_guide(page, path, published)
         for link in page.locator("a").evaluate_all("els=>els.map(e=>e.href)"):
             if not link.startswith(base):
                 assert link in ALBUMS or link.startswith(("https://github.com/Ann5t", "https://docs.github.com/")), link
@@ -271,7 +313,13 @@ def check(browser, base):
 if __name__ == "__main__":
     parser=ArgumentParser()
     parser.add_argument("--url",help="base URL of the published site, with trailing slash")
+    parser.add_argument("--release",type=Path,help="GitHub release JSON with tagName, isDraft and assets")
     args=parser.parse_args()
+    published = None
+    if args.release:
+        published = json.loads(args.release.read_text(encoding="utf-8-sig"))
+        if not isinstance(published, dict):
+            parser.error("--release expects a GitHub release object")
     server=None
     if not args.url:
         server=ThreadingHTTPServer(("127.0.0.1",0),partial(Handler,directory=str(ROOT)))
@@ -281,7 +329,7 @@ if __name__ == "__main__":
             browser=p.chromium.launch()
             if server:
                 check_recovery(browser, f"http://127.0.0.1:{server.server_port}/")
-            check(browser, args.url or f"http://127.0.0.1:{server.server_port}/")
+            check(browser, args.url or f"http://127.0.0.1:{server.server_port}/", published)
             browser.close()
     finally:
         if server:

@@ -12,6 +12,20 @@ uv run --with playwright python tools/check.py
 uv run --with playwright python tools/check.py --url https://ann5t.github.io/igmp-site/
 ```
 
+## Publishing a new app preview
+
+Update the feature descriptions, instructions for existing users and localized app screenshots in both languages. Set `PREVIEW`, package names and sizes in `tools/build.py` using the matching IGMP release. Regenerate the pages. Keep the current downloads live until the new release is public.
+
+To check a release, set `TAG` to its exact tag and save GitHub’s response outside the checkout. Run the first check before merging the site. After Pages deploys, run the second against the public URL.
+
+```sh
+gh release view "$TAG" -R Ann5t/IGMP --json tagName,isDraft,assets > ../igmp-release.json
+uv run --with playwright python tools/check.py --release ../igmp-release.json
+uv run --with playwright python tools/check.py --release ../igmp-release.json --url https://ann5t.github.io/igmp-site/
+```
+
+Also test the public download links without signing in. Check the downloaded files against `SHA256SUMS.txt`. If Pages is behind, fix the site deployment and recheck the same release.
+
 ## Sharing a preview
 
 Append `?scene=rain` to the site root or `en.html` to open the rain preview. The player accepts only the scene names listed on that page. An unknown name opens the default lake scene. Verify the title, artwork and selected row. The audio request should start only after a listener presses Play.

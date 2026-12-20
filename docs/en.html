@@ -6,14 +6,14 @@
 <meta name="theme-color" content="#161715">
 <meta name="referrer" content="no-referrer">
 <title>IGMP · Immersive Game Music Player</title>
-<meta name="description" content="IGMP adapts music to weather and simulated matches. Try seven original demos, then find the Minecraft and TFT Set 10 soundtrack albums and learn how the player works.">
+<meta name="description" content="Follow a simulated Minecraft player home or listen to an eight-player TFT Set 10 match. Try seven original demos and download IGMP for Android, Windows or Linux.">
 <link rel="alternate" hreflang="zh-CN" href="https://ann5t.github.io/igmp-site/">
 <link rel="alternate" hreflang="en" href="https://ann5t.github.io/igmp-site/en.html">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="media/lake.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css">
 <meta property="og:title" content="IGMP · Immersive Game Music Player">
-<meta property="og:description" content="IGMP adapts music to weather and simulated matches. Try seven original demos, then find the Minecraft and TFT Set 10 soundtrack albums and learn how the player works.">
+<meta property="og:description" content="Follow a simulated Minecraft player home or listen to an eight-player TFT Set 10 match. Try seven original demos and download IGMP for Android, Windows or Linux.">
 <meta property="og:image" content="https://ann5t.github.io/igmp-site/media/lake.webp">
 <script src="player.js" defer></script>
 </head>
@@ -84,15 +84,17 @@
         <div class="text">
           <h1>Press play and get back to your day.</h1>
           <p>You switch away from a game to get some work done. The water keeps moving. A while later, the music comes back. That quiet stretch of time inspired IGMP.</p>
-          <p>In the app’s Local library, tap Play next to Minecraft Java. The first time you use this soundscape, read the notice and select Agree and play if you have permission to use the audio. Daylight, weather and nearby wildlife change over time. Between tracks, the rain and the river keep you company.</p>
+          <p>Play Minecraft Java in the Local library. Follow a simulated player gathering wood, exploring caves and heading home at dusk. The line below the track shows where they are and what they’re doing. Between tracks, you can still hear the rain and the river.</p>
+          <p>For music and nature sounds alone, choose Settings → Auto world → Ambience only.</p>
           <a href="#listen" class="listen-link" data-demo="rain"><svg class="icon i-rain" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M5 1h6v2h2v2h2v4H1V5h2V3h2zM3 10h2v3H3zM7 12h2v4H7zM11 10h2v3h-2z"/></svg>Play the Soft Rain demo</a>
         </div>
-        <figure><img width="740" height="360" loading="lazy" src="media/player.webp" alt="Landscape player with a track title, volume, pause and settings controls"></figure>
+        <figure><img width="740" height="360" loading="lazy" src="media/player-en.webp" alt="At sunset, the line below the track says the player is heading home"></figure>
       </section>
       <section id="tft" class="chapter stage">
         <div class="text">
           <h2>A new mix with every match.</h2>
-          <p>Inspired by Teamfight Tactics Set 10, Remix Rumble, the stage changes its lead, chords and drums as a simulated match unfolds.</p>
+          <p>In this simulation of Teamfight Tactics Set 10, Remix Rumble, eight players draft from the same champion pool. Follow one of them and hear the melody, chords and drums change with their lineup.</p>
+          <p>The round display shows your carousel group. The music swells as your turn comes up. At the end, your placement stays on screen as the music fades. After a short pause, a new match begins.</p>
           <ol>
             <li>The app opens to Local library on first use. If another soundscape is playing, go to Settings → Soundscapes.</li>
             <li>Tap Play next to TFT Set 10 · Remix Rumble to hear the opening theme.</li>
@@ -100,7 +102,7 @@
           </ol>
           <a href="#listen" class="listen-link" data-demo="remix"><svg class="icon i-remix" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 5h2v7H1zM5 1h2v14H5zM9 4h2v9H9zM13 7h2v3h-2z"/></svg>Play the Neon Stage demo</a>
         </div>
-        <figure><img width="390" height="844" loading="lazy" alt="Local library with a Play button next to TFT Set 10" src="media/library-en.png"><img width="390" height="844" loading="lazy" alt="Stage playback with all three musical parts" src="media/stage-player.webp"></figure>
+        <figure><img width="390" height="844" loading="lazy" alt="Local library with a Play button next to TFT Set 10" src="media/library-en.png"><img width="390" height="844" loading="lazy" alt="Round 3-4, the second carousel group is up next" src="media/stage-player-en.webp"></figure>
       </section>
       <section class="about" id="soundtracks" aria-labelledby="soundtracks-title">
         <h2 id="soundtracks-title">Looking for the soundtracks?</h2>
@@ -108,10 +110,10 @@
           <p>Listen to the albums on music services. Use IGMP for music that changes with the weather or a simulated match.</p>
           <p><strong>Minecraft Java Edition</strong><br>
           <a href="https://c418.bandcamp.com/album/minecraft-volume-alpha" rel="noreferrer">C418 · Volume Alpha on Bandcamp</a><br>
-          Read the resource notice and choose Agree and play if you have permission. IGMP uses local files first and can fetch missing tracks from the official server.</p>
+          Read the resource notice and choose Agree and play if you have permission. IGMP uses local files first and fetches missing audio from the official server. The default world uses about 400 MiB of audio. You may hear a synth demo while the first track loads.</p>
           <p><strong>TFT Set 10 · Remix Rumble</strong><br>
           <a href="https://music.apple.com/us/album/remix-rumble-original-soundtrack-from-teamfight-tactics/1834244806" rel="noreferrer">REMIX RUMBLE on Apple Music</a><br>
-          The app starts with original synth parts. To use game audio, supply individual stems you have permission to use. An album stream cannot be imported as stems. <a href="https://github.com/Ann5t/IGMP/blob/main/docs/S10使用与验证.md#本地分轨">Stem import guide (Chinese)</a></p>
+          Original synth parts play offline. You can import stereo WAV stems you have permission to use. Older PCM stems still work. An album stream cannot be imported as stems. <a href="https://github.com/Ann5t/IGMP/blob/v0.1.22-preview.1/docs/S10使用与验证.md#本地分轨">Stem import guide (Chinese)</a></p>
           <p><a href="#download">Download IGMP</a> · <a href="https://github.com/Ann5t/IGMP#在源码工作区运行">Build from source</a></p>
           <p>Album availability depends on your region and account.</p>
           <p>You choose whether to accept each audio provider’s terms. This site only plays seven original demos. It never downloads or plays game recordings.</p>
@@ -121,22 +123,23 @@
       <section class="about" id="download" aria-labelledby="download-title">
         <div class="release-intro">
           <h2 id="download-title">Download IGMP</h2>
-          <p class="edition">Preview · 0.1.21-preview.1</p>
+          <p class="edition">Preview · 0.1.22-preview.1</p>
           <p>Open Local library and press Play. No game recordings are bundled. Minecraft asks you to review its resource notice. Set 10 starts with original synth parts.</p>
         </div>
         <div>
           <div class="platform"><div><h3>Android</h3><small>8.0+ · ARM64 / x86_64</small></div>
-            <a href="https://github.com/Ann5t/IGMP/releases/download/v0.1.21-preview.1/IGMP-0.1.21-Android.apk" class="package" aria-label="Download Android · APK · 85.6 MiB"><svg class="icon i-download" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M7 1h2v7h2V6h2v3h-2v2H9v2H7v-2H5V9H3V6h2v2h2zM1 11h2v3h10v-3h2v5H1z"/></svg><span>APK</span><small>85.6 MiB</small></a>
+            <a href="https://github.com/Ann5t/IGMP/releases/download/v0.1.22-preview.1/IGMP-0.1.22-Android.apk" class="package" aria-label="Download Android · APK · 145.5 MiB"><svg class="icon i-download" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M7 1h2v7h2V6h2v3h-2v2H9v2H7v-2H5V9H3V6h2v2h2zM1 11h2v3h10v-3h2v5H1z"/></svg><span>APK</span><small>145.5 MiB</small></a>
           </div>
           <div class="platform"><div><h3>Windows</h3><small>10+ · x64</small></div>
-            <a href="https://github.com/Ann5t/IGMP/releases/download/v0.1.21-preview.1/IGMP-0.1.21-Windows-x64-Setup.exe" class="package" aria-label="Download Windows · Setup · 71.6 MiB"><svg class="icon i-download" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M7 1h2v7h2V6h2v3h-2v2H9v2H7v-2H5V9H3V6h2v2h2zM1 11h2v3h10v-3h2v5H1z"/></svg><span>Setup</span><small>71.6 MiB</small></a>
-            <a href="https://github.com/Ann5t/IGMP/releases/download/v0.1.21-preview.1/IGMP-0.1.21-Windows-x64.zip" class="package" aria-label="Download Windows · Portable ZIP · 73.7 MiB"><svg class="icon i-download" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M7 1h2v7h2V6h2v3h-2v2H9v2H7v-2H5V9H3V6h2v2h2zM1 11h2v3h10v-3h2v5H1z"/></svg><span>Portable ZIP</span><small>73.7 MiB</small></a>
+            <a href="https://github.com/Ann5t/IGMP/releases/download/v0.1.22-preview.1/IGMP-0.1.22-Windows-x64-Setup.exe" class="package" aria-label="Download Windows · Setup · 126.4 MiB"><svg class="icon i-download" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M7 1h2v7h2V6h2v3h-2v2H9v2H7v-2H5V9H3V6h2v2h2zM1 11h2v3h10v-3h2v5H1z"/></svg><span>Setup</span><small>126.4 MiB</small></a>
+            <a href="https://github.com/Ann5t/IGMP/releases/download/v0.1.22-preview.1/IGMP-0.1.22-Windows-x64.zip" class="package" aria-label="Download Windows · Portable ZIP · 133.6 MiB"><svg class="icon i-download" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M7 1h2v7h2V6h2v3h-2v2H9v2H7v-2H5V9H3V6h2v2h2zM1 11h2v3h10v-3h2v5H1z"/></svg><span>Portable ZIP</span><small>133.6 MiB</small></a>
           </div>
           <div class="platform"><div><h3>Linux</h3><small>x86_64 · glibc 2.35+</small></div>
-            <a href="https://github.com/Ann5t/IGMP/releases/download/v0.1.21-preview.1/IGMP-0.1.21-Linux-amd64.deb" class="package" aria-label="Download Linux · DEB · 70.2 MiB"><svg class="icon i-download" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M7 1h2v7h2V6h2v3h-2v2H9v2H7v-2H5V9H3V6h2v2h2zM1 11h2v3h10v-3h2v5H1z"/></svg><span>DEB</span><small>70.2 MiB</small></a>
-            <a href="https://github.com/Ann5t/IGMP/releases/download/v0.1.21-preview.1/IGMP-0.1.21-Linux-x86_64.tar.gz" class="package" aria-label="Download Linux · tar.gz · 76.5 MiB"><svg class="icon i-download" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M7 1h2v7h2V6h2v3h-2v2H9v2H7v-2H5V9H3V6h2v2h2zM1 11h2v3h10v-3h2v5H1z"/></svg><span>tar.gz</span><small>76.5 MiB</small></a>
+            <a href="https://github.com/Ann5t/IGMP/releases/download/v0.1.22-preview.1/IGMP-0.1.22-Linux-amd64.deb" class="package" aria-label="Download Linux · DEB · 121.2 MiB"><svg class="icon i-download" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M7 1h2v7h2V6h2v3h-2v2H9v2H7v-2H5V9H3V6h2v2h2zM1 11h2v3h10v-3h2v5H1z"/></svg><span>DEB</span><small>121.2 MiB</small></a>
+            <a href="https://github.com/Ann5t/IGMP/releases/download/v0.1.22-preview.1/IGMP-0.1.22-Linux-x86_64.tar.gz" class="package" aria-label="Download Linux · tar.gz · 136.4 MiB"><svg class="icon i-download" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M7 1h2v7h2V6h2v3h-2v2H9v2H7v-2H5V9H3V6h2v2h2zM1 11h2v3h10v-3h2v5H1z"/></svg><span>tar.gz</span><small>136.4 MiB</small></a>
           </div>
-          <p class="release-info">Files are hosted on GitHub. The Windows build is unsigned. <a href="https://github.com/Ann5t/IGMP/releases/tag/v0.1.21-preview.1">Release notes and source</a> · <a href="https://github.com/Ann5t/IGMP/releases/download/v0.1.21-preview.1/SHA256SUMS.txt">SHA-256</a></p>
+          <p class="release-info">Files are hosted on GitHub. The Windows build is unsigned. <a href="https://github.com/Ann5t/IGMP/releases/tag/v0.1.22-preview.1">Release notes</a> · <a href="https://github.com/Ann5t/IGMP/releases/download/v0.1.22-preview.1/IGMP-0.1.22-Source.zip">Source bundle</a> · <a href="https://github.com/Ann5t/IGMP/releases/download/v0.1.22-preview.1/SHA256SUMS.txt">SHA-256</a></p>
+          <p><strong>Upgrading from 0.1.21</strong><br>Install over the old version or unpack the portable build into a new folder. In Local library, choose Update → Confirm and play for each soundscape you’ve used to switch to r12.</p>
         </div>
       </section>
       <section class="about" id="about">
@@ -145,7 +148,7 @@
         <p>IGMP stands for Immersive Game Music Player. The free preview runs on Android, Windows and Linux. <a href="https://github.com/Ann5t/IGMP">View the app source and build instructions</a> · GPL-3.0-only</p>
         <p>The app schedules music and ambient sounds in real time. Read any notice for your selected soundscape and only use audio you have the right to play.</p>
         <details><summary>What data does the stage use?</summary>
-        <p>The prototype uses coded timing, lineup and shop events derived from observations of recorded matches. The simulation runs locally without the source videos or player profiles. It does not connect to the game client, use Riot APIs or offer gameplay advice. The demo uses synthesized music and can also play authorized local stems.</p></details>
+        <p>The opening pace draws on observations of recorded matches. IGMP then simulates purchases, pairings, combat and the carousel locally. It estimates combat outcomes without modeling each unit’s movement or spells. It includes no videos or player profiles, does not connect to the game client or Riot APIs, and offers no live advice.</p></details>
         <details><summary>Does the app need an internet connection?</summary>
         <p>Set 10 plays the included original synth tracks offline. If you only play Set 10, the app never requests Minecraft audio. It can download missing Minecraft audio only after you choose Minecraft and accept its notice. On desktop, start with --offline to disable downloads.</p></details>
         </div>

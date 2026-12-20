@@ -11,10 +11,10 @@ Static HTML on GitHub Pages. The player itself uses Rust and Slint.
 People who work, read or relax with the quiet sense of a game still running nearby. Product reviewers also need to understand the controls, assets, and data.
 
 ## Purpose
-Press play once and leave it running. The prototype schedules music with pauses while daylight, weather and nearby sounds change. The second mode arranges three musical parts based on a simulated session.
+Press play once and leave it running. In Minecraft Java, follow a simulated player through changing terrain and weather. In TFT Set 10, hear one player's lineup evolve in a simulated eight-player match. The website offers seven short original demos. Explain how the app differs and how listeners can use permitted recordings.
 
 ## Constraints
-Keep choices optional. Respect large and small screens in both orientations. The site previews the Windows and Android prototype. No app downloads are available yet. Use original audio, never game recordings, account data, or build artifacts.
+Keep choices optional. Respect large and small screens in both orientations. Link both language editions to the same verified GitHub release for Android, Windows and Linux. Keep packages, game recordings and account data off the site. Label the original demos before playback.
 
 ## Brand
 Use the player's lake and stage artwork, original title type, and compact controls. Put listening first.

@@ -25,7 +25,7 @@
 
 想听游戏音乐，可以先看 [Minecraft 和云顶 S10 原声指南](https://ann5t.github.io/igmp-site/#soundtracks)。打开网页不会替你同意各音源的使用条款，试听站不请求游戏录音。
 
-网页循环播放固定片段。想听音乐随天气或对局变化，可以[下载 Android、Windows 或 Linux 预览版](https://ann5t.github.io/igmp-site/#download)。安装包附带两套[声景规则](https://github.com/Ann5t/IGMP-Soundscapes)，不含游戏录音。也可以[从源码构建](https://github.com/Ann5t/IGMP)。
+网页循环播放固定片段。想在背景里听 Minecraft 玩家从洞穴回到营地，或跟着一场强音争霸八人模拟对局从选秀听到结算，可以[下载 Android、Windows 或 Linux 预览版](https://ann5t.github.io/igmp-site/#download)。安装包附带两套[声景规则](https://github.com/Ann5t/IGMP-Soundscapes)，不含游戏录音。也可以[从源码构建](https://github.com/Ann5t/IGMP)。
 
 **English** · [Play a preview](https://ann5t.github.io/igmp-site/en.html) or [explore Set 10](https://ann5t.github.io/igmp-site/en.html#tft). Choose **Scenes** to switch loops. All seven loops are original demos. [Find the game soundtracks](https://ann5t.github.io/igmp-site/en.html#soundtracks). [Download the Android, Windows or Linux preview](https://ann5t.github.io/igmp-site/en.html#download) for music that changes with the scene. No game recordings are bundled.
 
