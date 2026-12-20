@@ -56,13 +56,26 @@ def check_recovery(browser, base):
     page = browser.new_page()
     errors = []
     page.on("pageerror",lambda error: errors.append(str(error)))
+    page.goto(base)
+    assert page.evaluate("audio.readyState === 0 && audio.paused")
+    # Seek again once metadata is available, before the player's queued seek runs.
+    position = page.locator("#position")
+    position.evaluate("""slider => {
+        audio.addEventListener('loadedmetadata', () => {
+            slider.value = 16;
+            slider.dispatchEvent(new Event('input'));
+        }, {capture: true, once: true});
+    }""")
+    position.press("PageUp")
+    page.wait_for_function("audio.currentTime > 0 && !audio.seeking", timeout=5000)
+    assert page.evaluate("audio.paused && Math.abs(audio.currentTime - 16) < .1"), "stale seek won"
+
     waiting = []
     page.route("**/media/lake.mp3", lambda route: waiting.append(route), times=1)
     page.goto(base)
     page.click("#play")
     page.wait_for_selector('#play[aria-busy="true"]', timeout=5000)
     assert waiting and page.evaluate("audio.readyState === 0 && !audio.paused")
-    position = page.locator("#position")
     position.press("PageUp")
     position.press("PageUp")
     target = float(position.input_value())

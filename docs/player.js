@@ -185,8 +185,10 @@
   });
   position.oninput = () => {
     const sec = Math.min(+position.max - .02, +position.value);
-    if (audio.readyState) audio.currentTime = sec;
-    else {
+    if (audio.readyState) {
+      pendingSeek = null;
+      audio.currentTime = sec;
+    } else {
       // A paused, unplayed clip needs metadata. Reloading during play() cancels it.
       if (audio.paused && pendingSeek === null) audio.load();
       pendingSeek = sec;
