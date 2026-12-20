@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1] / 'docs'
 REPO = 'https://github.com/Ann5t/igmp-site'
 APP_REPO = 'https://github.com/Ann5t/IGMP'
-PREVIEW = '0.1.22-preview.1'
+PREVIEW = '0.1.23-preview.1'
 RELEASE = f'{APP_REPO}/releases/tag/v{PREVIEW}'
 DOWNLOAD = f'{APP_REPO}/releases/download/v{PREVIEW}'
 PACKAGE = f"IGMP-{PREVIEW.split('-')[0]}"
@@ -181,7 +181,7 @@ def build(en):
           </ol>
           <a href="#listen" class="listen-link" data-demo="remix">{icon("remix")}{t("试听原创示例《霓虹舞台》","Play the Neon Stage demo")}</a>
         </div>
-        <figure><img width="390" height="844" loading="lazy" alt="{t("本机声景库中，云顶之弈 S10 右侧有播放按钮","Local library with a Play button next to TFT Set 10")}" src="media/library-{t("zh","en")}.png"><img width="390" height="844" loading="lazy" alt="{t("第 3-4 回合选秀，第二批即将入场","Round 3-4, the second carousel group is up next")}" src="media/stage-player{suffix}.webp"></figure>
+        <figure><img width="390" height="844" loading="lazy" alt="{t("本机声景库列出 Minecraft 的下载量和强音争霸的合成示例说明","Local library showing the Minecraft download size and the synth demo notice for Set 10")}" src="media/library-{t("zh","en")}.png"><img width="390" height="844" loading="lazy" alt="{t("第 3-4 回合选秀，第二批即将入场","Round 3-4, the second carousel group is up next")}" src="media/stage-player{suffix}.webp"></figure>
       </section>
       <section class="about" id="soundtracks" aria-labelledby="soundtracks-title">
         <h2 id="soundtracks-title">{t("想听游戏原声？","Looking for the soundtracks?")}</h2>
@@ -203,22 +203,23 @@ def build(en):
         <div class="release-intro">
           <h2 id="download-title">{t("下载 IGMP","Download IGMP")}</h2>
           <p class="edition">{t("预览版","Preview")} · {PREVIEW}</p>
-          <p>{t("安装后，在「本机声景库」点播放。安装包不含游戏录音。Minecraft 首次使用需确认资源说明，S10 默认播放原创合成分轨。","Open Local library and press Play. No game recordings are bundled. Minecraft asks you to review its resource notice. Set 10 starts with original synth parts.")}</p>
+          <p>{t("在「本机声景库」先看音频来源，再点播放。安装包不含游戏录音。Minecraft 确认后按需下载，S10 缺少分轨时播放原创合成示例。","Local library now shows where the audio comes from before you press Play. No game recordings are bundled. Minecraft downloads audio after consent. Original synth parts fill in for missing Set 10 stems.")}</p>
+          <p>{t("这次更新让暂停和切换更可靠。补齐资源不会打断暂停，手动开启 S10 下一局时，上一局的余音会更快淡出。","Retrying downloads now keeps playback paused. When you start the next Set 10 match yourself, the previous mix fades out faster.")}</p>
         </div>
         <div>
           <div class="platform"><div><h3>Android</h3><small>8.0+ · ARM64 / x86_64</small></div>
-            {package_link("Android.apk","APK","Android","145.5")}
+            {package_link("Android.apk","APK","Android","145.6")}
           </div>
           <div class="platform"><div><h3>Windows</h3><small>10+ · x64</small></div>
             {package_link("Windows-x64-Setup.exe",t("安装程序","Setup"),"Windows","126.4")}
-            {package_link("Windows-x64.zip",t("便携 ZIP","Portable ZIP"),"Windows","133.6")}
+            {package_link("Windows-x64.zip",t("便携 ZIP","Portable ZIP"),"Windows","133.7")}
           </div>
           <div class="platform"><div><h3>Linux</h3><small>x86_64 · glibc 2.35+</small></div>
             {package_link("Linux-amd64.deb","DEB","Linux","121.2")}
             {package_link("Linux-x86_64.tar.gz","tar.gz","Linux","136.4")}
           </div>
           <p class="release-info">{t("文件由 GitHub 提供。Windows 版未签名。","Files are hosted on GitHub. The Windows build is unsigned.")} <a href="{RELEASE}">{t("版本说明","Release notes")}</a> · <a href="{DOWNLOAD}/{PACKAGE}-Source.zip">{t("配套源码","Source bundle")}</a> · <a href="{DOWNLOAD}/SHA256SUMS.txt">SHA-256</a></p>
-          <p><strong>{t("从 0.1.21 升级","Upgrading from 0.1.21")}</strong><br>{t("覆盖安装，便携版解压到新文件夹。在「本机声景库」为用过的声景分别点「更新 → 确认并播放」，即可切换到 r12。","Install over the old version or unpack the portable build into a new folder. In Local library, choose Update → Confirm and play for each soundscape you’ve used to switch to r12.")}</p>
+          <p><strong>{t("从旧版升级","Upgrading IGMP")}</strong><br>{t("从 0.1.22 覆盖安装即可，便携版请解压到新文件夹。已用的 r12 声景无需重装。若仍在使用更早的声景，请在「本机声景库」点「更新 → 确认并播放」。","Install over 0.1.22 or unpack the portable build into a new folder. Keep your existing r12 soundscapes. For earlier soundscapes, choose Update → Confirm and play in Local library.")}</p>
         </div>
       </section>
       <section class="about" id="about">
@@ -243,7 +244,7 @@ def policies(en,nav,page,filename,t):
          (t('官网试听','Website previews'),t('本站不要求登录，不设置分析或广告追踪。试听文件、字体与图片均从本站加载。播放器状态只保留在当前页面内，浏览器可能缓存静态资源。','No login is required. We do not use analytics or advertising trackers. This site serves its own audio, fonts and images. Player state lasts for the current page only. Your browser may cache static files.')),
          ('GitHub Pages',t('GitHub Pages 托管本站。为保障安全，GitHub 会记录访问者的 IP 地址。打开外部链接后，对方网站的隐私政策适用。','GitHub Pages hosts this site. GitHub logs visitor IP addresses for security. External links are covered by the destination site’s privacy policy.')+' <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">'+t('GitHub 隐私声明','GitHub Privacy Statement')+'</a>'),
          (t('应用预览版','App preview'),t('应用无需账号。本机保存播放偏好、模拟状态、资源缓存和诊断记录，包括本地安装与会话标识、事件时间、资源编号和错误状态。诊断记录用于排查播放问题，会跨会话留存，不会自动上传。请勿在公开反馈中附上个人信息或完整日志。','The app requires no account. Preferences, simulation state, cached audio and diagnostics stay on the device. For troubleshooting, logs retain local installation and session identifiers, event times, resource identifiers and errors across sessions. The app does not automatically upload diagnostics. Please keep personal details and full logs out of public reports.')),
-         (t('联网与清理','Network access and deletion'),t('只听 S10 不会请求 Minecraft 音频。选择 Minecraft 并同意该声景的资源说明后，应用可在联网时向官方资源服务器请求缺少的音频。服务端会收到 IP 地址和所请求的资源标识。桌面版可用 --offline 关闭下载。清除应用数据会移除保存在其中的偏好、记录和缓存。操作前请备份自行放入的音频。','If you only play Set 10, the app never requests Minecraft audio. Once you choose Minecraft and accept its notice, the app can request missing audio from the official resource servers. Those servers receive your IP address and requested asset identifiers. On desktop, --offline disables these requests. Clearing app data removes local preferences, logs and caches from that storage. Back up any audio you have placed there first.'))]),
+         (t('联网与清理','Network access and deletion'),t('只听 S10 不会请求 Minecraft 音频。选择 Minecraft 并同意该声景的资源说明后，应用可在联网时向官方资源服务器请求缺少的音频。服务端会收到 IP 地址和所请求的资源标识。桌面版可用 --offline 关闭下载。Windows 用户请先从系统托盘退出原先运行的 IGMP。清除应用数据会移除保存在其中的偏好、记录和缓存。操作前请备份自行放入的音频。','If you only play Set 10, the app never requests Minecraft audio. Once you choose Minecraft and accept its notice, the app can request missing audio from the official resource servers. Those servers receive your IP address and requested asset identifiers. On desktop, --offline disables these requests. On Windows, quit any running copy of IGMP from the system tray first. Clearing app data removes local preferences, logs and caches from that storage. Back up any audio you have placed there first.'))]),
         ('terms',t('使用条款','Terms of Use'),[
          (t('试听与测试','Preview access'),t('本站提供原创片段供个人试听，并链接到 GitHub 上的应用预览版。预览版的功能和可用性可能变化，安装包不含游戏录音。','This site offers original demos for personal listening and links to preview builds on GitHub. Features and availability may change. The packages contain no game recordings.')),
          (t('音频与权利','Audio and rights'),t('仅使用你有权使用的录音和分轨。使用本产品不会赋予你获取、再分发或改编第三方内容的权利。相关录音、游戏名称和商标属于各自权利人。','Use only recordings and stems you have permission to use. This product does not grant rights to acquire, redistribute or adapt third-party content. Recordings, game names and trademarks belong to their respective owners.')),
@@ -251,7 +252,7 @@ def policies(en,nav,page,filename,t):
          (t('独立项目','Independent project'),t('IGMP 由 Ann5t 独立开发。产品未获 Mojang、Microsoft 或 Riot Games 赞助、认可或背书。舞台模式只用于听音乐，不提供对局分析、操作建议或赛事服务。','Ann5t develops IGMP independently. Mojang, Microsoft and Riot Games do not sponsor or endorse it. The stage is for listening only. It provides no match analysis, gameplay advice or tournament services.'))])
     ):
         article=''.join(f'<section><h2>{heading}</h2><p>{text}</p></section>' for heading,text in sections)
-        day = 19
+        day = 20 if name == "privacy" else 19
         updated = t(f'更新于 2026 年 12 月 {day} 日', f'Updated December {day}, 2026')
         page(name,title+' · IGMP',title+' · '+GROUP,nav(name)+f'<main id="text" class="policy wrap"><h1>{title}</h1><p>{updated}</p>{article}<a class="listen-link" href="{filename("")}">{t("返回试听","Back to listening")}</a></main>')
 

@@ -199,7 +199,10 @@ def check_guide(page, path, published):
         check_downloads(page, en, published)
         assert ("Ambience only" if en else "仅漫游") in page.locator(".lake").inner_text()
         assert ("eight players" if en else "八名玩家") in page.locator("#tft").inner_text()
-        assert ("Confirm and play" if en else "确认并播放") in page.locator("#download").inner_text()
+        download = page.locator("#download").inner_text()
+        assert ("Confirm and play" if en else "确认并播放") in download
+        assert "0.1.22" in download and "r12" in download
+        assert ("keeps playback paused" if en else "不会打断暂停") in download
         assert page.locator(".mast .get-app").get_attribute("href") == "#download"
         assert ("No game recordings" if en else "不含游戏录音") in page.locator("#download").inner_text()
         steps = page.locator("#tft ol").inner_text()
