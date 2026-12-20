@@ -6,7 +6,7 @@ from pathlib import Path
 import json
 import re
 from threading import Thread
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urldefrag, urljoin
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1] / 'docs'
@@ -52,23 +52,36 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 def check_recovery(browser, base):
-    """Hold one response, switch scenes, then retry a failed clip in place."""
+    """Seek before metadata, switch away from a loading clip and retry a failure."""
     page = browser.new_page()
     errors = []
     page.on("pageerror",lambda error: errors.append(str(error)))
     waiting = []
-    page.route("**/media/night.mp3",lambda route: waiting.append(route))
+    page.route("**/media/lake.mp3", lambda route: waiting.append(route), times=1)
     page.goto(base)
     page.click("#play")
-    page.wait_for_function("audio.currentTime > 0")
+    page.wait_for_selector('#play[aria-busy="true"]', timeout=5000)
+    assert waiting and page.evaluate("audio.readyState === 0 && !audio.paused")
+    position = page.locator("#position")
+    position.press("PageUp")
+    position.press("PageUp")
+    target = float(position.input_value())
+    assert target > 5 and page.evaluate("!audio.paused"), "seek interrupted play"
+    waiting.pop().continue_()
+    page.wait_for_function("t => !audio.paused && audio.currentTime > t + .2", arg=target, timeout=5000)
+    assert not page.locator("#message").inner_text()
+
+    page.route("**/media/night.mp3", lambda route: waiting.append(route))
     page.click("#next")
     page.wait_for_selector('#play[aria-busy="true"]',timeout=5000)
     assert waiting and page.locator("#message").inner_text()
+    position.press("PageUp")
     page.click("#next")
-    page.wait_for_function("audio.currentSrc.endsWith('rain.mp3') && audio.currentTime > 0")
+    page.wait_for_function("audio.currentSrc.endsWith('rain.mp3') && !audio.paused && audio.currentTime > 0")
     for route in waiting:
         route.abort()
     page.wait_for_function("audio.currentTime > .25")
+    assert page.evaluate("audio.currentTime < 3"), "seek carried over to the next preview"
     assert not page.locator("#message").inner_text()
     page.route("**/media/remix.mp3",lambda route: route.abort())
     page.click("[data-demo=remix]")
@@ -79,8 +92,42 @@ def check_recovery(browser, base):
     page.wait_for_function("audio.currentSrc.endsWith('remix.mp3') && audio.currentTime > .05")
     assert not page.locator("#message").inner_text()
     assert not errors, errors
-    print("Slow media, cancelled request and failed clip retry OK.",flush=True)
+    print("Slow seek, cancelled request and failed clip retry OK.",flush=True)
     page.close()
+
+
+def check_fallback(browser, base):
+    """Keyboard navigation must not reach the covered page in windowed fullscreen."""
+    for path, script in [
+        ("", "Element.prototype.requestFullscreen = () => Promise.reject(new Error('denied'))"),
+        ("en.html", "Object.defineProperty(document, 'fullscreenEnabled', {value: false})"),
+    ]:
+        page = browser.new_page()
+        page.add_init_script(script)
+        page.goto(urljoin(base, path))
+        page.locator("footer").evaluate("el => el.inert = true")
+        page.click("#full")
+        page.wait_for_selector("#listen.immersed", timeout=5000)
+        for edge, key in [("#position", "Tab"), (".brand", "Shift+Tab")]:
+            page.locator(edge).press(key)
+            # Chromium may focus browser chrome for one step at a document boundary.
+            if page.evaluate("document.activeElement === document.body"):
+                page.keyboard.press(key)
+            assert page.locator("#listen :focus").count(), (path, key, "focus escaped")
+        page.keyboard.press("Escape")
+        assert not page.locator("#listen.immersed").count()
+        assert page.locator("#full:focus").count()
+        page.locator(".brand").press("Shift+Tab")
+        assert page.locator(".skip:focus").count()
+        assert page.locator("footer").evaluate("el => el.inert")
+        page.click("#full")
+        page.wait_for_selector("#listen.immersed", timeout=5000)
+        page.click(".source-note a")
+        page.wait_for_url("**#soundtracks")
+        page.locator("[data-demo=rain]").focus()
+        assert page.locator("[data-demo=rain]:focus").count()
+        page.close()
+    print("Fullscreen unavailable or denied, keyboard boundaries and focus restoration OK.", flush=True)
 
 
 def check_downloads(page, en, published):
@@ -194,8 +241,13 @@ def check(browser, base, published):
     page.on("response", lambda r: errors.append((r.url, r.status)) if r.status >= 400 else None)
     page.on("pageerror", lambda e: errors.append(str(e)))
     check_scene_links(page, base)
-    for path in ["privacy.html", "terms.html", "privacy-en.html", "terms-en.html", "en.html", ""]:
-        page.goto(urljoin(base, path))
+    anchors = {}
+    internal_links = set()
+    for path in ["privacy.html", "terms.html", "privacy-en.html", "terms-en.html", "en.html", "index.html", ""]:
+        url = urljoin(base, path)
+        response = page.goto(url)
+        assert response.ok, (url, response.status)
+        anchors[url] = set(page.locator("[id]").evaluate_all("els => els.map(el => el.id)"))
         page.evaluate("document.fonts.ready")
         assert page.evaluate("document.fonts.check('24px Lake')")
         assert page.locator("h1").count() == 1
@@ -204,14 +256,10 @@ def check(browser, base, published):
         assert page.locator("html").get_attribute("lang") == ("en" if "en" in path else "zh-CN")
         check_guide(page, path, published)
         for link in page.locator("a").evaluate_all("els=>els.map(e=>e.href)"):
-            if not link.startswith(base):
+            if link.startswith(base):
+                internal_links.add(link)
+            else:
                 assert link in ALBUMS or link.startswith(("https://github.com/Ann5t", "https://docs.github.com/")), link
-                continue
-            local = link.removeprefix(base).split("#")[0] or "index.html"
-            assert (ROOT/local).is_file(), link
-            target = urlparse(link).fragment
-            if target:
-                assert f'id="{target}"' in (ROOT/local).read_text(encoding="utf8")
         for w,h in [(320,568),(390,844),(740,360),(900,1200),(1280,720),(1440,900)]:
             page.set_viewport_size({"width":w,"height":h})
             assert page.evaluate("document.body.scrollWidth <= innerWidth"), (path,w,h)
@@ -225,10 +273,13 @@ def check(browser, base, published):
                         return r.width && r.height && r.top >= 0 && r.bottom <= innerHeight
                             && el.contains(document.elementFromPoint(r.x+r.width/2, r.y+r.height/2));
                     }"""), (item, path, w, h)
+    for link in sorted(internal_links):
+        url, target = urldefrag(link)
+        assert url in anchors and (not target or target in anchors[url]), link
     assert not [x for x in urls if ".mp3" in x], "audio must be requested only on interaction"
     page.evaluate("window.scrollTo(0, 0)")
     assert page.locator("#audio").evaluate("a=>a.paused")
-    print("Both languages, six routes and six viewport sizes OK. No autoplay or speculative audio.",flush=True)
+    print("Both languages, internal links and six viewport sizes OK. No autoplay or speculative audio.",flush=True)
     page.locator("#play").click()
     page.wait_for_function("audio.currentTime>.05 && !audio.paused")
     page.locator("#play").click()
@@ -243,6 +294,9 @@ def check(browser, base, published):
     page.wait_for_function("audio.currentTime>45")
     page.locator("#next").click()
     assert page.evaluate("audio.paused")
+    page.locator("#position").press("PageUp")
+    page.wait_for_function("audio.currentTime > 3")
+    assert page.evaluate("audio.paused"), "seeking while paused started playback"
     page.locator("#prev").click()
     assert page.locator("#song").inner_text()=="Golden Hour"
     page.locator("#open-list").click()
@@ -327,9 +381,11 @@ if __name__ == "__main__":
     try:
         with sync_playwright() as p:
             browser=p.chromium.launch()
+            base = args.url or f"http://127.0.0.1:{server.server_port}/"
             if server:
-                check_recovery(browser, f"http://127.0.0.1:{server.server_port}/")
-            check(browser, args.url or f"http://127.0.0.1:{server.server_port}/", published)
+                check_recovery(browser, base)
+            check_fallback(browser, base)
+            check(browser, base, published)
             browser.close()
     finally:
         if server:

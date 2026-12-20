@@ -187,7 +187,8 @@
     const sec = Math.min(+position.max - .02, +position.value);
     if (audio.readyState) audio.currentTime = sec;
     else {
-      if (pendingSeek === null) audio.load();
+      // A paused, unplayed clip needs metadata. Reloading during play() cancels it.
+      if (audio.paused && pendingSeek === null) audio.load();
       pendingSeek = sec;
     }
     timer(sec);
@@ -243,12 +244,22 @@
     label(full, on ? tr("退出全屏", "Exit fullscreen") : tr("全屏", "Enter fullscreen"));
   }
   document.addEventListener("fullscreenchange", updateFull);
+  let covered = [];
+  function setImmersed(on) {
+    hero.classList.toggle("immersed", on);
+    if (on) {
+      covered = [...hero.parentElement.children].filter(el => el !== hero && !el.inert);
+      full.focus({ preventScroll: true });
+    }
+    for (const el of covered) el.inert = on;
+    if (!on) covered = [];
+    updateFull();
+  }
   hero.querySelector('a[href="#soundtracks"]').onclick = async event => {
     if (document.fullscreenElement !== hero && !hero.classList.contains("immersed")) return;
     event.preventDefault();
     if (document.fullscreenElement === hero) await document.exitFullscreen();
-    hero.classList.remove("immersed");
-    updateFull();
+    setImmersed(false);
     location.hash = "soundtracks";
   };
   full.onclick = async () => {
@@ -256,14 +267,14 @@
     if (!hero.classList.contains("immersed") && document.fullscreenEnabled) {
       try { await hero.requestFullscreen(); return; } catch { /* use the window */ }
     }
-    hero.classList.toggle("immersed");
-    updateFull();
+    setImmersed(!hero.classList.contains("immersed"));
   };
   document.addEventListener("keydown", e => {
     if (e.metaKey || e.ctrlKey || e.altKey || list.open || e.defaultPrevented) return;
     if (e.key === "Escape" && hero.classList.contains("immersed")) {
-      hero.classList.remove("immersed");
-      updateFull();
+      setImmersed(false);
+      full.focus({ preventScroll: true });
+      return;
     }
     if (e.target.closest("input,button,a,summary") || hero.getBoundingClientRect().bottom < innerHeight / 2) return;
     if (e.code === "Space" && !e.repeat) { e.preventDefault(); togglePlay(); }
