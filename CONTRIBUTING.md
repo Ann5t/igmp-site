@@ -18,7 +18,7 @@ Target `main`. Say what changed for listeners and which checks passed. For a vis
 
 ## Publishing a new app preview
 
-Update the feature descriptions, instructions for existing users and localized app screenshots in both languages. Set `PREVIEW`, package names and sizes in `tools/build.py` using the matching IGMP release. Regenerate the pages. Keep the current downloads live until the new release is public.
+Update the feature descriptions, instructions for existing users and localized app screenshots in both languages. Set `PREVIEW`, package names and sizes in `tools/build.py` using the matching IGMP release. Check each Android button against its APK filename and size. On a narrow screen, both the processor name and the file size should be visible in either language. Regenerate the pages. Keep the current downloads live until the new release is public.
 
 To check a release, set `TAG` to its exact tag and save GitHub’s response outside the checkout. Run the first check before merging the site. After Pages deploys, run the second against the public URL.
 

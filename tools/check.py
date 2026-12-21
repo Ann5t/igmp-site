@@ -161,7 +161,8 @@ def check_downloads(page, en, published):
     assert all(a.is_visible() for a in refs), label
     assert {a.inner_text(): a.get_attribute("href") for a in refs} == info, label
     targets = {
-        ("Android", "APK"): "Android.apk",
+        ("Android", "ARM64 APK"): "Android-arm64-v8a.apk",
+        ("Android", "x86_64 APK"): "Android-x86_64.apk",
         ("Windows", "Setup" if en else "安装程序"): "Windows-x64-Setup.exe",
         ("Windows", "Portable ZIP" if en else "便携 ZIP"): "Windows-x64.zip",
         ("Linux", "DEB"): "Linux-amd64.deb",
@@ -214,8 +215,10 @@ def check_guide(page, path, published):
         assert ("eight players" if en else "八名玩家") in page.locator("#tft").inner_text()
         download = page.locator("#download").inner_text()
         assert ("Confirm and play" if en else "确认并播放") in download
-        assert "0.1.22" in download and "r12" in download
-        assert ("keeps playback paused" if en else "不会打断暂停") in download
+        assert "0.1.23" in download and "r13" in download
+        assert ("even offline" if en else "离线也能听") in download
+        assert ("one APK" if en else "一个 APK") in download
+        assert ("64-bit phones" if en else "64 位手机") in download
         assert page.locator(".mast .get-app").get_attribute("href") == "#download"
         assert ("No game recordings" if en else "不含游戏录音") in page.locator("#download").inner_text()
         steps = page.locator("#tft ol").inner_text()

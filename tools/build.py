@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1] / 'docs'
 REPO = 'https://github.com/Ann5t/igmp-site'
 APP_REPO = 'https://github.com/Ann5t/IGMP'
-PREVIEW = '0.1.23-preview.1'
+PREVIEW = '0.1.24-preview.1'
 RELEASE = f'{APP_REPO}/releases/tag/v{PREVIEW}'
 DOWNLOAD = f'{APP_REPO}/releases/download/v{PREVIEW}'
 PACKAGE = f"IGMP-{PREVIEW.split('-')[0]}"
@@ -192,7 +192,7 @@ def build(en):
           {t("选择 Minecraft，阅读资源说明，确认有权使用后点「同意并播放」。播放器先用已有音频，再从官方服务器按需补齐。默认世界的音频约 400 MiB，准备期间可能先听到合成示例。","Read the resource notice and choose Agree and play if you have permission. IGMP uses local files first and fetches missing audio from the official server. The default world uses about 400 MiB of audio. You may hear a synth demo while the first track loads.")}</p>
           <p><strong>{t("云顶之弈 S10 · 强音争霸","TFT Set 10 · Remix Rumble")}</strong><br>
           <a href="{SET10_ALBUM}" rel="noreferrer">{t("《REMIX RUMBLE》· Apple Music","REMIX RUMBLE on Apple Music")}</a><br>
-          {t("默认离线播放原创合成分轨。可导入你有权使用的立体声 WAV 分轨，也兼容旧版 PCM 文件。在线专辑不能直接用作分轨。","Original synth parts play offline. You can import stereo WAV stems you have permission to use. Older PCM stems still work. An album stream cannot be imported as stems.")} <a href="{APP_REPO}/blob/v{PREVIEW}/docs/S10使用与验证.md#本地分轨">{t("分轨导入方法","Stem import guide (Chinese)")}</a></p>
+          {t("默认在本机按乐谱合成原创分轨，离线也能播放。可导入你有权使用的立体声 WAV 分轨，也兼容旧版 PCM 文件。在线专辑不能直接用作分轨。","Original synth parts play offline. You can import stereo WAV stems you have permission to use. Older PCM stems still work. An album stream cannot be imported as stems.")} <a href="{APP_REPO}/blob/v{PREVIEW}/docs/S10使用与验证.md#本地分轨">{t("分轨导入方法","Stem import guide (Chinese)")}</a></p>
           <p><a href="#download">{t("下载播放器","Download IGMP")}</a> · <a href="{APP_REPO}#在源码工作区运行">{t("从源码构建","Build from source")}</a></p>
           <p>{t("专辑由外部平台提供，能否播放取决于地区和账号。","Album availability depends on your region and account.")}</p>
           <p>{t("各音源有自己的使用条款，打开网页不会替你同意。本站只用七段原创示例展示氛围，不下载或播放游戏录音。","You choose whether to accept each audio provider’s terms. This site only plays seven original demos. It never downloads or plays game recordings.")}</p>
@@ -203,23 +203,24 @@ def build(en):
         <div class="release-intro">
           <h2 id="download-title">{t("下载 IGMP","Download IGMP")}</h2>
           <p class="edition">{t("预览版","Preview")} · {PREVIEW}</p>
-          <p>{t("在「本机声景库」先看音频来源，再点播放。安装包不含游戏录音。Minecraft 确认后按需下载，S10 缺少分轨时播放原创合成示例。","Local library now shows where the audio comes from before you press Play. No game recordings are bundled. Minecraft downloads audio after consent. Original synth parts fill in for missing Set 10 stems.")}</p>
-          <p>{t("这次更新让暂停和切换更可靠。补齐资源不会打断暂停，手动开启 S10 下一局时，上一局的余音会更快淡出。","Retrying downloads now keeps playback paused. When you start the next Set 10 match yourself, the previous mix fades out faster.")}</p>
+          <p>{t("S10 的原创分轨现在边播边合成，离线也能听。安装包不含游戏录音。Minecraft 经你确认后才按需下载音频，默认世界约 400 MiB。","Set 10 now synthesizes its original parts as you listen, even offline. No game recordings are included. Minecraft downloads audio after you agree, about 400 MiB for the default world.")}</p>
+          <p>{t("Android 只需下载一个 APK。大多数 64 位手机和平板选 ARM64。使用 x86_64 设备或模拟器时选 x86_64。","On Android, download one APK. Choose ARM64 for most 64-bit phones and tablets. Choose x86_64 for devices and emulators that use it.")}</p>
         </div>
         <div>
-          <div class="platform"><div><h3>Android</h3><small>8.0+ · ARM64 / x86_64</small></div>
-            {package_link("Android.apk","APK","Android","145.6")}
+          <div class="platform"><div><h3>Android</h3><small>8.0+</small></div>
+            {package_link("Android-arm64-v8a.apk","ARM64 APK","Android","19.7")}
+            {package_link("Android-x86_64.apk","x86_64 APK","Android","20.2")}
           </div>
           <div class="platform"><div><h3>Windows</h3><small>10+ · x64</small></div>
-            {package_link("Windows-x64-Setup.exe",t("安装程序","Setup"),"Windows","126.4")}
-            {package_link("Windows-x64.zip",t("便携 ZIP","Portable ZIP"),"Windows","133.7")}
+            {package_link("Windows-x64-Setup.exe",t("安装程序","Setup"),"Windows","18.9")}
+            {package_link("Windows-x64.zip",t("便携 ZIP","Portable ZIP"),"Windows","18.6")}
           </div>
           <div class="platform"><div><h3>Linux</h3><small>x86_64 · glibc 2.35+</small></div>
-            {package_link("Linux-amd64.deb","DEB","Linux","121.2")}
-            {package_link("Linux-x86_64.tar.gz","tar.gz","Linux","136.4")}
+            {package_link("Linux-amd64.deb","DEB","Linux","18.3")}
+            {package_link("Linux-x86_64.tar.gz","tar.gz","Linux","21.3")}
           </div>
           <p class="release-info">{t("文件由 GitHub 提供。Windows 版未签名。","Files are hosted on GitHub. The Windows build is unsigned.")} <a href="{RELEASE}">{t("版本说明","Release notes")}</a> · <a href="{DOWNLOAD}/{PACKAGE}-Source.zip">{t("配套源码","Source bundle")}</a> · <a href="{DOWNLOAD}/SHA256SUMS.txt">SHA-256</a></p>
-          <p><strong>{t("从旧版升级","Upgrading IGMP")}</strong><br>{t("从 0.1.22 覆盖安装即可，便携版请解压到新文件夹。已用的 r12 声景无需重装。若仍在使用更早的声景，请在「本机声景库」点「更新 → 确认并播放」。","Install over 0.1.22 or unpack the portable build into a new folder. Keep your existing r12 soundscapes. For earlier soundscapes, choose Update → Confirm and play in Local library.")}</p>
+          <p><strong>{t("从旧版升级","Upgrading IGMP")}</strong><br>{t("从 0.1.21 至 0.1.23 升级时直接覆盖安装，便携版解压到新文件夹。缓存、设置和导入的分轨可以沿用。要切换到 r13，在「本机声景库」分别点「更新 → 确认并播放」。","Install over versions 0.1.21 through 0.1.23, or unpack the portable build into a new folder. Your cache, settings and imported stems carry over. To switch to r13, choose Update → Confirm and play for each soundscape in Local library.")}</p>
         </div>
       </section>
       <section class="about" id="about">
